@@ -13,7 +13,9 @@ public enum FLFCompatRegistries {
     BLOCK("minecraft:block", BlockRegistrationHelper::write),
     ITEM("minecraft:item", ItemRegistrationHelper::write),
     BIOME("minecraft:biome", BiomeRegistrationHelper::write),
-    ENTITY_TYPE("minecraft:entity_type", EntityRegistrationHelper::write);
+    ENTITY_TYPE("minecraft:entity_type", EntityRegistrationHelper::write),
+    ENCHANTMENT("minecraft:enchantment", EnchantmentRegistrationHelper::write),
+    POTION("minecraft:mob_effect", PotionRegistrationHelper::write);
 
     private final String key;
     private final Consumer<NBTTagCompound> saveHandler;

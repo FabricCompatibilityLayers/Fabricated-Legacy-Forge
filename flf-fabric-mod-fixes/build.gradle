@@ -35,7 +35,6 @@ dependencies {
         }
 
         fabricApi.osl(2, project.minecraft_version, project.osl_version).forEach {
-            println(it)
             if (!it.contains("networking")) modImplementation(it)
         }
 
