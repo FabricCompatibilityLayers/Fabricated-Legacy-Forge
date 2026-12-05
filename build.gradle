@@ -397,7 +397,7 @@ modrinth {
     versionNumber = project.version + "+" + project.minecraft_version + "+" + project.target
     versionName = project.version + "+" + project.minecraft_version + "+" + project.target
     changelog = """
-- [Ornithe] Update OSL Compatibility to 0.26
+- [Ornithe] Update OSL Compatibility to 0.27
 """
     uploadFile = remapJar
     gameVersions = [project.minecraft_version] // Must be an array, even with only one version
