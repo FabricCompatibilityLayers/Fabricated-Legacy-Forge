@@ -18,7 +18,6 @@
     "common.osl.blocks.WorldGenShrubMixin",
     "common.osl.blocks.WorldGenTallGrassMixin",
     "common.osl.entities.WrappedEntityTypeRegistryAccessor",
-    "common.registry.fml.EntityRegistryMixin",
     "common.osl.items.FurnaceRecipesMixin",
     "common.osl.items.self.fml.ModLoaderVillageTradeHandlerMixin",
     "common.osl.items.self.fml.TradeEntryAccessor",
@@ -37,11 +36,14 @@
     "common.osl.translations.LocaleMixin",
     "common.registry.BiomeGenBaseMixin",
     "common.registry.BlockMixin",
+    "common.registry.EnchantmentMixin",
     "common.registry.ItemBlockMixin",
     "common.registry.ItemMixin",
     "common.registry.LoaderMixin",
     "common.registry.MinecraftServerMixin",
-    "common.registry.SaveHandlerMixin"
+    "common.registry.PotionMixin",
+    "common.registry.SaveHandlerMixin",
+    "common.registry.fml.EntityRegistryMixin"
   ],
   "client": [
     "client.GuiAccessor",
