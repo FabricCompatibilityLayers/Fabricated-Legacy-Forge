@@ -8,5 +8,7 @@ package io.github.fabriccompatibilitylayers.fabricatedforge.extension.client;
 import net.minecraft.src.Tessellator;
 
 public interface GuiSlotExtension {
-    void drawContainerBackground(Tessellator tess);
+    default void drawContainerBackground(Tessellator tess) {
+        throw new UnsupportedOperationException("This method is not implemented");
+    }
 }
