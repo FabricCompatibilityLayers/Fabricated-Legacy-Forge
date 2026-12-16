@@ -1,0 +1,27 @@
+plugins {
+    id 'java-gradle-plugin'
+}
+
+repositories {
+
+}
+
+dependencies {
+    // Loom and Ploceus are applied by the flf.loom plugin, so they come in through this build's classpath
+    implementation "net.fabricmc.fabric-loom-remap:net.fabricmc.fabric-loom-remap.gradle.plugin:${loom_version}"
+    implementation "ploceus:ploceus.gradle.plugin:${ploceus_version}"
+
+    // Runtime dependencies of Loom that this build compiles against
+    implementation "net.fabricmc:mapping-io:${mapping_io_version}"
+    implementation "net.fabricmc:tiny-remapper:${tiny_remapper_version}"
+    implementation "com.google.code.gson:gson:${gson_version}"
+}
+
+gradlePlugin {
+    plugins {
+        flfLoom {
+            id = 'flf.loom'
+            implementationClass = 'io.github.fabriccompatibilitylayers.gradle.FlfLoomPlugin'
+        }
+    }
+}

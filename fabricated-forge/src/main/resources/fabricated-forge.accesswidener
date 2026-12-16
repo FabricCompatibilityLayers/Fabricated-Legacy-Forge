@@ -17,8 +17,6 @@ accessible	method	net/minecraft/src/Block	setResistance	(F)Lnet/minecraft/src/Bl
 accessible	method	net/minecraft/src/Block	setTickRandomly	(Z)Lnet/minecraft/src/Block;
 accessible	method	net/minecraft/src/Block	setHardness	(F)Lnet/minecraft/src/Block;
 accessible	method	net/minecraft/src/Block	setLightOpacity	(I)Lnet/minecraft/src/Block;
-accessible	method	net/minecraft/src/Block	p	()Lnet/minecraft/src/Block;
-accessible	method	net/minecraft/src/Block	q	()Lnet/minecraft/src/Block;
 accessible	field	net/minecraft/src/BlockLeavesBase	graphicsLevel	Z
 accessible	field	net/minecraft/src/TileEntity	worldObj	Lnet/minecraft/src/World;
 accessible	method	net/minecraft/src/EntityClientPlayerMP	joinEntityItemWithWorld	(Lnet/minecraft/src/EntityItem;)V
@@ -45,12 +43,10 @@ accessible	method	net/minecraft/src/EntityPlayer	joinEntityItemWithWorld	(Lnet/m
 accessible	method	net/minecraft/src/EntityPlayer	closeScreen	()V
 accessible	field	net/minecraft/src/ItemTool	efficiencyOnProperMaterial	F
 accessible	field	net/minecraft/src/ItemTool	damageVsEntity	I
-accessible	method	net/minecraft/src/ItemAxe	<init>	()V
 accessible	field	net/minecraft/src/ItemAxe	blocksEffectiveAgainst	[Lnet/minecraft/src/Block;
 accessible	method	net/minecraft/src/Item	setMaxDamage	(I)Lnet/minecraft/src/Item;
 accessible	method	net/minecraft/src/Item	getIconIndex	(Lnet/minecraft/src/ItemStack;)I
 extendable	method	net/minecraft/src/Item	getIconIndex	(Lnet/minecraft/src/ItemStack;)I
-accessible	method	net/minecraft/src/ItemPickaxe	<init>	()V
 accessible	field	net/minecraft/src/ItemPickaxe	blocksEffectiveAgainst	[Lnet/minecraft/src/Block;
 accessible	field	net/minecraft/src/ItemSpade	blocksEffectiveAgainst	[Lnet/minecraft/src/Block;
 accessible	field	net/minecraft/src/World	villageCollectionObj	Lnet/minecraft/src/VillageCollection;
