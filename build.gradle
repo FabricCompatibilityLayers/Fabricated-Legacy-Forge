@@ -123,14 +123,8 @@ allprojects {
     }
 
     configurations {
-        if (rootProject.target == "legacy-fabric") {
-            ornitheImplementation
-        }
         mcpImplementation
         mcpAtImplementation
-        if (rootProject.target == "legacy-fabric") {
-            modImplementation.extendsFrom ornitheImplementation
-        }
         modImplementation.extendsFrom mcpImplementation
         modImplementation.extendsFrom mcpAtImplementation
     }
@@ -141,113 +135,84 @@ allprojects {
         mappings {
             ornitheGenVersion = 2
             calamus()
-            legacyIntermediary()
 
             forgeBuiltinMCP(project.forge_version)
 
-            stubs(["official", "searge", "calamus", "legacyIntermediary", "forgeMCP"]) {
-                k("", "net/minecraft/src/", "net/minecraft/unmapped/", "net/minecraft/", "net/minecraft/src/")
-                c("BaseMod", "net/minecraft/src/BaseMod", "net/minecraft/unmapped/BaseMod", "net/minecraft/BaseMod", "net/minecraft/src/BaseMod")
-                c("EntityRendererProxy", "net/minecraft/src/EntityRendererProxy", "net/minecraft/unmapped/EntityRendererProxy", "net/minecraft/EntityRendererProxy", "net/minecraft/src/EntityRendererProxy")
-                c("FMLRenderAccessLibrary", "net/minecraft/src/FMLRenderAccessLibrary", "net/minecraft/unmapped/FMLRenderAccessLibrary", "net/minecraft/FMLRenderAccessLibrary", "net/minecraft/src/FMLRenderAccessLibrary")
-                c("MLProp", "net/minecraft/src/MLProp", "net/minecraft/unmapped/MLProp", "net/minecraft/MLProp", "net/minecraft/src/MLProp")
-                c("ModLoader", "net/minecraft/src/ModLoader", "net/minecraft/unmapped/ModLoader", "net/minecraft/ModLoader", "net/minecraft/src/ModLoader")
-                c("ModTextureAnimation", "net/minecraft/src/ModTextureAnimation", "net/minecraft/unmapped/ModTextureAnimation", "net/minecraft/ModTextureAnimation", "net/minecraft/src/ModTextureAnimation")
-                c("ModTextureStatic", "net/minecraft/src/ModTextureStatic", "net/minecraft/unmapped/ModTextureStatic", "net/minecraft/ModTextureStatic", "net/minecraft/src/ModTextureStatic")
-                c("TradeEntry", "net/minecraft/src/TradeEntry", "net/minecraft/unmapped/TradeEntry", "net/minecraft/TradeEntry", "net/minecraft/src/TradeEntry")
+            stubs(["official", "searge", "calamus", "forgeMCP"]) {
+                k("", "net/minecraft/src/", "net/minecraft/unmapped/", "net/minecraft/src/")
+                c("BaseMod", "net/minecraft/src/BaseMod", "net/minecraft/unmapped/BaseMod", "net/minecraft/src/BaseMod")
+                c("EntityRendererProxy", "net/minecraft/src/EntityRendererProxy", "net/minecraft/unmapped/EntityRendererProxy", "net/minecraft/src/EntityRendererProxy")
+                c("FMLRenderAccessLibrary", "net/minecraft/src/FMLRenderAccessLibrary", "net/minecraft/unmapped/FMLRenderAccessLibrary", "net/minecraft/src/FMLRenderAccessLibrary")
+                c("MLProp", "net/minecraft/src/MLProp", "net/minecraft/unmapped/MLProp", "net/minecraft/src/MLProp")
+                c("ModLoader", "net/minecraft/src/ModLoader", "net/minecraft/unmapped/ModLoader", "net/minecraft/src/ModLoader")
+                c("ModTextureAnimation", "net/minecraft/src/ModTextureAnimation", "net/minecraft/unmapped/ModTextureAnimation", "net/minecraft/src/ModTextureAnimation")
+                c("ModTextureStatic", "net/minecraft/src/ModTextureStatic", "net/minecraft/unmapped/ModTextureStatic", "net/minecraft/src/ModTextureStatic")
+                c("TradeEntry", "net/minecraft/src/TradeEntry", "net/minecraft/unmapped/TradeEntry", "net/minecraft/src/TradeEntry")
 
                 // argo
-                c("aoc", "relocated/argo/format/CompactJsonFormatter", "net/minecraft/unmapped/C_98947689", "net/minecraft/class_270", "relocated/argo/format/CompactJsonFormatter")
-                c("aod", "relocated/argo/format/CompactJsonFormatter_JsonNodeType", "net/minecraft/unmapped/C_29312769", "net/minecraft/class_271", "relocated/argo/format/CompactJsonFormatter_JsonNodeType")
-                c("aoe", "relocated/argo/format/JsonEscapedString", "net/minecraft/unmapped/C_73364496", "net/minecraft/class_272", "relocated/argo/format/JsonEscapedString")
-                c("aof", "relocated/argo/format/JsonFormatter", "net/minecraft/unmapped/C_96191056", "net/minecraft/class_273", "relocated/argo/format/JsonFormatter")
-                c("aog", "relocated/argo/jdom/ChainedFunctor", "net/minecraft/unmapped/C_42620053", "net/minecraft/class_274", "relocated/argo/jdom/ChainedFunctor")
-                c("aoh", "relocated/argo/jdom/Functor", "net/minecraft/unmapped/C_18530764", "net/minecraft/class_275", "relocated/argo/jdom/Functor")
-                c("aoi", "relocated/argo/jdom/JdomParser", "net/minecraft/unmapped/C_45909191", "net/minecraft/class_276", "relocated/argo/jdom/JdomParser")
-                c("aoj", "relocated/argo/jdom/JsonArray", "net/minecraft/unmapped/C_80301944", "net/minecraft/class_277", "relocated/argo/jdom/JsonArray")
-                c("aok", "relocated/argo/jdom/JsonArray_NodeList", "net/minecraft/unmapped/C_58338291", "net/minecraft/class_278", "relocated/argo/jdom/JsonArray_NodeList")
-                c("aol", "relocated/argo/jdom/JsonArrayNodeBuilder", "net/minecraft/unmapped/C_62054333", "net/minecraft/class_279", "relocated/argo/jdom/JsonArrayNodeBuilder")
-                c("aom", "relocated/argo/jdom/JsonConstants", "net/minecraft/unmapped/C_34240353", "net/minecraft/class_280", "relocated/argo/jdom/JsonConstants")
-                c("aon", "relocated/argo/jdom/JsonFieldBuilder", "net/minecraft/unmapped/C_52414917", "net/minecraft/class_281", "relocated/argo/jdom/JsonFieldBuilder")
-                c("aoo", "relocated/argo/jdom/JsonListenerToJdomAdapter", "net/minecraft/unmapped/C_62514435", "net/minecraft/class_282", "relocated/argo/jdom/JsonListenerToJdomAdapter")
-                c("aop", "relocated/argo/jdom/JsonListenerToJdomAdapter_Array", "net/minecraft/unmapped/C_93410249", "net/minecraft/class_283", "relocated/argo/jdom/JsonListenerToJdomAdapter_Array")
-                c("aoq", "relocated/argo/jdom/JsonListenerToJdomAdapter_Object", "net/minecraft/unmapped/C_46316363", "net/minecraft/class_284", "relocated/argo/jdom/JsonListenerToJdomAdapter_Object")
-                c("aor", "relocated/argo/jdom/JsonListenerToJdomAdapter_Field", "net/minecraft/unmapped/C_35499707", "net/minecraft/class_285", "relocated/argo/jdom/JsonListenerToJdomAdapter_Field")
-                c("aos", "relocated/argo/jdom/JsonListenerToJdomAdapter_NodeContainer", "net/minecraft/unmapped/C_30782412", "net/minecraft/class_286", "relocated/argo/jdom/JsonListenerToJdomAdapter_NodeContainer")
-                c("aot", "relocated/argo/jdom/JsonNode", "net/minecraft/unmapped/C_49105368", "net/minecraft/class_287", "relocated/argo/jdom/JsonNode")
-                c("aou", "relocated/argo/jdom/JsonNodeBuilder", "net/minecraft/unmapped/C_18368714", "net/minecraft/class_288", "relocated/argo/jdom/JsonNodeBuilder")
-                c("aov", "relocated/argo/jdom/JsonNodeBuilders", "net/minecraft/unmapped/C_76028712", "net/minecraft/class_289", "relocated/argo/jdom/JsonNodeBuilders")
-                c("aow", "relocated/argo/jdom/JsonNodeBuilders_Null", "net/minecraft/unmapped/C_87562732", "net/minecraft/class_290", "relocated/argo/jdom/JsonNodeBuilders_Null")
-                c("aox", "relocated/argo/jdom/JsonNodeBuilders_True", "net/minecraft/unmapped/C_70104989", "net/minecraft/class_291", "relocated/argo/jdom/JsonNodeBuilders_True")
-                c("aoy", "relocated/argo/jdom/JsonNodeBuilders_False", "net/minecraft/unmapped/C_20232373", "net/minecraft/class_292", "relocated/argo/jdom/JsonNodeBuilders_False")
-                c("aoz", "relocated/argo/jdom/JsonNodeDoesNotMatchChainedJsonNodeSelectorException", "net/minecraft/unmapped/C_32029965", "net/minecraft/class_293", "relocated/argo/jdom/JsonNodeDoesNotMatchChainedJsonNodeSelectorException")
-                c("apa", "relocated/argo/jdom/JsonNodeDoesNotMatchJsonNodeSelectorException", "net/minecraft/unmapped/C_75444724", "net/minecraft/class_294", "relocated/argo/jdom/JsonNodeDoesNotMatchJsonNodeSelectorException")
-                c("apb", "relocated/argo/jdom/JsonNodeDoesNotMatchPathElementsException", "net/minecraft/unmapped/C_01635068", "net/minecraft/class_295", "relocated/argo/jdom/JsonNodeDoesNotMatchPathElementsException")
-                c("apc", "relocated/argo/jdom/JsonNodeFactories", "net/minecraft/unmapped/C_74529266", "net/minecraft/class_297", "relocated/argo/jdom/JsonNodeFactories")
-                c("apd", "relocated/argo/jdom/JsonNodeSelector", "net/minecraft/unmapped/C_03367835", "net/minecraft/class_298", "relocated/argo/jdom/JsonNodeSelector")
-                c("ape", "relocated/argo/jdom/JsonNodeSelectors", "net/minecraft/unmapped/C_41874688", "net/minecraft/class_299", "relocated/argo/jdom/JsonNodeSelectors")
-                c("apf", "relocated/argo/jdom/JsonNodeSelectors_String", "net/minecraft/unmapped/C_64509670", "net/minecraft/class_300", "relocated/argo/jdom/JsonNodeSelectors_String")
-                c("apg", "relocated/argo/jdom/JsonNodeSelectors_Object", "net/minecraft/unmapped/C_13412947", "net/minecraft/class_301", "relocated/argo/jdom/JsonNodeSelectors_Object")
-                c("aph", "relocated/argo/jdom/JsonNodeSelectors_Field", "net/minecraft/unmapped/C_64730384", "net/minecraft/class_302", "relocated/argo/jdom/JsonNodeSelectors_Field")
-                c("api", "relocated/argo/jdom/JsonNodeSelectors_Element", "net/minecraft/unmapped/C_00522450", "net/minecraft/class_303", "relocated/argo/jdom/JsonNodeSelectors_Element")
-                c("apj", "relocated/argo/jdom/JsonNodeSelectors_Array", "net/minecraft/unmapped/C_59435135", "net/minecraft/class_304", "relocated/argo/jdom/JsonNodeSelectors_Array")
-                c("apk", "relocated/argo/jdom/JsonNodeType", "net/minecraft/unmapped/C_74834866", "net/minecraft/class_305", "relocated/argo/jdom/JsonNodeType")
-                c("apl", "relocated/argo/jdom/JsonNumberNode", "net/minecraft/unmapped/C_51673989", "net/minecraft/class_306", "relocated/argo/jdom/JsonNumberNode")
-                c("apm", "relocated/argo/jdom/JsonNumberNodeBuilder", "net/minecraft/unmapped/C_24101837", "net/minecraft/class_307", "relocated/argo/jdom/JsonNumberNodeBuilder")
-                c("apn", "relocated/argo/jdom/JsonObject", "net/minecraft/unmapped/C_05749010", "net/minecraft/class_308", "relocated/argo/jdom/JsonObject")
-                c("apo", "relocated/argo/jdom/JsonObjectNodeBuilder", "net/minecraft/unmapped/C_32542459", "net/minecraft/class_309", "relocated/argo/jdom/JsonObjectNodeBuilder")
-                c("app", "relocated/argo/jdom/JsonObjectNodeBuilder_List", "net/minecraft/unmapped/C_28308777", "net/minecraft/class_310", "relocated/argo/jdom/JsonObjectNodeBuilder_List")
-                c("apq", "relocated/argo/jdom/JsonRootNode", "net/minecraft/unmapped/C_35971787", "net/minecraft/class_311", "relocated/argo/jdom/JsonRootNode")
-                c("apr", "relocated/argo/jdom/JsonStringNode", "net/minecraft/unmapped/C_65175111", "net/minecraft/class_312", "relocated/argo/jdom/JsonStringNode")
-                c("aps", "relocated/argo/jdom/JsonStringNodeBuilder", "net/minecraft/unmapped/C_64153253", "net/minecraft/class_313", "relocated/argo/jdom/JsonStringNodeBuilder")
-                c("apt", "relocated/argo/jdom/LeafFunctor", "net/minecraft/unmapped/C_46912152", "net/minecraft/class_314", "relocated/argo/jdom/LeafFunctor")
-                c("apu", "relocated/argo/saj/InvalidSyntaxException", "net/minecraft/unmapped/C_90210845", "net/minecraft/class_315", "relocated/argo/saj/InvalidSyntaxException")
-                c("apv", "relocated/argo/saj/JsonListener", "net/minecraft/unmapped/C_23604545", "net/minecraft/class_316", "relocated/argo/saj/JsonListener")
-                c("apw", "relocated/argo/saj/PositionTrackingPushbackReader", "net/minecraft/unmapped/C_72876972", "net/minecraft/class_317", "relocated/argo/saj/PositionTrackingPushbackReader")
-                c("apx", "relocated/argo/saj/SajParser", "net/minecraft/unmapped/C_84170137", "net/minecraft/class_318", "relocated/argo/saj/SajParser")
-                c("apy", "relocated/argo/saj/ThingWithPosition", "net/minecraft/unmapped/C_34685111", "net/minecraft/class_319", "relocated/argo/saj/ThingWithPosition")
-            }
-
-            stubs(["searge", "calamus", "legacyIntermediary", "forgeMCP"]) {
-                // guava compat for Legacy Fabric target
-                c(["com/google/common/hash/HashFunction", "com/google/common/hash/HashFunction", "com/google/common/hash/HashFunction", "com/google/common/hash/HashFunction"]) {
-                    m(
-                            "hashUnencodedChars;(Ljava/lang/CharSequence;)Lcom/google/common/hash/HashCode;",
-                            "hashUnencodedChars;(Ljava/lang/CharSequence;)Lcom/google/common/hash/HashCode;",
-                            "hashString;(Ljava/lang/CharSequence;)Lcom/google/common/hash/HashCode;",
-                            "hashUnencodedChars;(Ljava/lang/CharSequence;)Lcom/google/common/hash/HashCode;"
-                    )
-                }
+                c("aoc", "relocated/argo/format/CompactJsonFormatter", "net/minecraft/unmapped/C_98947689", "relocated/argo/format/CompactJsonFormatter")
+                c("aod", "relocated/argo/format/CompactJsonFormatter_JsonNodeType", "net/minecraft/unmapped/C_29312769", "relocated/argo/format/CompactJsonFormatter_JsonNodeType")
+                c("aoe", "relocated/argo/format/JsonEscapedString", "net/minecraft/unmapped/C_73364496", "relocated/argo/format/JsonEscapedString")
+                c("aof", "relocated/argo/format/JsonFormatter", "net/minecraft/unmapped/C_96191056", "relocated/argo/format/JsonFormatter")
+                c("aog", "relocated/argo/jdom/ChainedFunctor", "net/minecraft/unmapped/C_42620053", "relocated/argo/jdom/ChainedFunctor")
+                c("aoh", "relocated/argo/jdom/Functor", "net/minecraft/unmapped/C_18530764", "relocated/argo/jdom/Functor")
+                c("aoi", "relocated/argo/jdom/JdomParser", "net/minecraft/unmapped/C_45909191", "relocated/argo/jdom/JdomParser")
+                c("aoj", "relocated/argo/jdom/JsonArray", "net/minecraft/unmapped/C_80301944", "relocated/argo/jdom/JsonArray")
+                c("aok", "relocated/argo/jdom/JsonArray_NodeList", "net/minecraft/unmapped/C_58338291", "relocated/argo/jdom/JsonArray_NodeList")
+                c("aol", "relocated/argo/jdom/JsonArrayNodeBuilder", "net/minecraft/unmapped/C_62054333", "relocated/argo/jdom/JsonArrayNodeBuilder")
+                c("aom", "relocated/argo/jdom/JsonConstants", "net/minecraft/unmapped/C_34240353", "relocated/argo/jdom/JsonConstants")
+                c("aon", "relocated/argo/jdom/JsonFieldBuilder", "net/minecraft/unmapped/C_52414917", "relocated/argo/jdom/JsonFieldBuilder")
+                c("aoo", "relocated/argo/jdom/JsonListenerToJdomAdapter", "net/minecraft/unmapped/C_62514435", "relocated/argo/jdom/JsonListenerToJdomAdapter")
+                c("aop", "relocated/argo/jdom/JsonListenerToJdomAdapter_Array", "net/minecraft/unmapped/C_93410249", "relocated/argo/jdom/JsonListenerToJdomAdapter_Array")
+                c("aoq", "relocated/argo/jdom/JsonListenerToJdomAdapter_Object", "net/minecraft/unmapped/C_46316363", "relocated/argo/jdom/JsonListenerToJdomAdapter_Object")
+                c("aor", "relocated/argo/jdom/JsonListenerToJdomAdapter_Field", "net/minecraft/unmapped/C_35499707", "relocated/argo/jdom/JsonListenerToJdomAdapter_Field")
+                c("aos", "relocated/argo/jdom/JsonListenerToJdomAdapter_NodeContainer", "net/minecraft/unmapped/C_30782412", "relocated/argo/jdom/JsonListenerToJdomAdapter_NodeContainer")
+                c("aot", "relocated/argo/jdom/JsonNode", "net/minecraft/unmapped/C_49105368", "relocated/argo/jdom/JsonNode")
+                c("aou", "relocated/argo/jdom/JsonNodeBuilder", "net/minecraft/unmapped/C_18368714", "relocated/argo/jdom/JsonNodeBuilder")
+                c("aov", "relocated/argo/jdom/JsonNodeBuilders", "net/minecraft/unmapped/C_76028712", "relocated/argo/jdom/JsonNodeBuilders")
+                c("aow", "relocated/argo/jdom/JsonNodeBuilders_Null", "net/minecraft/unmapped/C_87562732", "relocated/argo/jdom/JsonNodeBuilders_Null")
+                c("aox", "relocated/argo/jdom/JsonNodeBuilders_True", "net/minecraft/unmapped/C_70104989", "relocated/argo/jdom/JsonNodeBuilders_True")
+                c("aoy", "relocated/argo/jdom/JsonNodeBuilders_False", "net/minecraft/unmapped/C_20232373", "relocated/argo/jdom/JsonNodeBuilders_False")
+                c("aoz", "relocated/argo/jdom/JsonNodeDoesNotMatchChainedJsonNodeSelectorException", "net/minecraft/unmapped/C_32029965", "relocated/argo/jdom/JsonNodeDoesNotMatchChainedJsonNodeSelectorException")
+                c("apa", "relocated/argo/jdom/JsonNodeDoesNotMatchJsonNodeSelectorException", "net/minecraft/unmapped/C_75444724", "relocated/argo/jdom/JsonNodeDoesNotMatchJsonNodeSelectorException")
+                c("apb", "relocated/argo/jdom/JsonNodeDoesNotMatchPathElementsException", "net/minecraft/unmapped/C_01635068", "relocated/argo/jdom/JsonNodeDoesNotMatchPathElementsException")
+                c("apc", "relocated/argo/jdom/JsonNodeFactories", "net/minecraft/unmapped/C_74529266", "relocated/argo/jdom/JsonNodeFactories")
+                c("apd", "relocated/argo/jdom/JsonNodeSelector", "net/minecraft/unmapped/C_03367835", "relocated/argo/jdom/JsonNodeSelector")
+                c("ape", "relocated/argo/jdom/JsonNodeSelectors", "net/minecraft/unmapped/C_41874688", "relocated/argo/jdom/JsonNodeSelectors")
+                c("apf", "relocated/argo/jdom/JsonNodeSelectors_String", "net/minecraft/unmapped/C_64509670", "relocated/argo/jdom/JsonNodeSelectors_String")
+                c("apg", "relocated/argo/jdom/JsonNodeSelectors_Object", "net/minecraft/unmapped/C_13412947", "relocated/argo/jdom/JsonNodeSelectors_Object")
+                c("aph", "relocated/argo/jdom/JsonNodeSelectors_Field", "net/minecraft/unmapped/C_64730384", "relocated/argo/jdom/JsonNodeSelectors_Field")
+                c("api", "relocated/argo/jdom/JsonNodeSelectors_Element", "net/minecraft/unmapped/C_00522450", "relocated/argo/jdom/JsonNodeSelectors_Element")
+                c("apj", "relocated/argo/jdom/JsonNodeSelectors_Array", "net/minecraft/unmapped/C_59435135", "relocated/argo/jdom/JsonNodeSelectors_Array")
+                c("apk", "relocated/argo/jdom/JsonNodeType", "net/minecraft/unmapped/C_74834866", "relocated/argo/jdom/JsonNodeType")
+                c("apl", "relocated/argo/jdom/JsonNumberNode", "net/minecraft/unmapped/C_51673989", "relocated/argo/jdom/JsonNumberNode")
+                c("apm", "relocated/argo/jdom/JsonNumberNodeBuilder", "net/minecraft/unmapped/C_24101837", "relocated/argo/jdom/JsonNumberNodeBuilder")
+                c("apn", "relocated/argo/jdom/JsonObject", "net/minecraft/unmapped/C_05749010", "relocated/argo/jdom/JsonObject")
+                c("apo", "relocated/argo/jdom/JsonObjectNodeBuilder", "net/minecraft/unmapped/C_32542459", "relocated/argo/jdom/JsonObjectNodeBuilder")
+                c("app", "relocated/argo/jdom/JsonObjectNodeBuilder_List", "net/minecraft/unmapped/C_28308777", "relocated/argo/jdom/JsonObjectNodeBuilder_List")
+                c("apq", "relocated/argo/jdom/JsonRootNode", "net/minecraft/unmapped/C_35971787", "relocated/argo/jdom/JsonRootNode")
+                c("apr", "relocated/argo/jdom/JsonStringNode", "net/minecraft/unmapped/C_65175111", "relocated/argo/jdom/JsonStringNode")
+                c("aps", "relocated/argo/jdom/JsonStringNodeBuilder", "net/minecraft/unmapped/C_64153253", "relocated/argo/jdom/JsonStringNodeBuilder")
+                c("apt", "relocated/argo/jdom/LeafFunctor", "net/minecraft/unmapped/C_46912152", "relocated/argo/jdom/LeafFunctor")
+                c("apu", "relocated/argo/saj/InvalidSyntaxException", "net/minecraft/unmapped/C_90210845", "relocated/argo/saj/InvalidSyntaxException")
+                c("apv", "relocated/argo/saj/JsonListener", "net/minecraft/unmapped/C_23604545", "relocated/argo/saj/JsonListener")
+                c("apw", "relocated/argo/saj/PositionTrackingPushbackReader", "net/minecraft/unmapped/C_72876972", "relocated/argo/saj/PositionTrackingPushbackReader")
+                c("apx", "relocated/argo/saj/SajParser", "net/minecraft/unmapped/C_84170137", "relocated/argo/saj/SajParser")
+                c("apy", "relocated/argo/saj/ThingWithPosition", "net/minecraft/unmapped/C_34685111", "relocated/argo/saj/ThingWithPosition")
             }
         }
 
-        if (rootProject.target == "legacy-fabric") {
-            legacyFabric {
-                loader project.fabric_loader_version
+        ornitheFabric {
+            loader project.fabric_loader_version
 
-                if (project.hasProperty("access_widener") && !project.access_widener.isEmpty()) {
-                    accessWidener(project.file(project.access_widener))
-//                afterEvaluate {
-//                    mergeAws([
-//                            atLegacy2aw(project.file(project.access_transformer), project.file("converted_at.accesswidener"), "official"),
-//                            project.file("fabric-specific.accesswidener")
-//                    ], project.mappings)
-//                }
-                }
-            }
-        } else {
-            ornitheFabric {
-                loader project.fabric_loader_version
-
-                if (project.hasProperty("access_widener") && !project.access_widener.isEmpty()) {
-                    accessWidener(project.file(project.access_widener))
+            if (project.hasProperty("access_widener") && !project.access_widener.isEmpty()) {
+                accessWidener(project.file(project.access_widener))
 //                    afterEvaluate {
 //                        mergeAws([
 //                                atLegacy2aw(project.file(project.access_transformer), project.file("converted_at.accesswidener"), "official"),
 //                                project.file("fabric-specific.accesswidener")
 //                        ], project.mappings)
 //                    }
-                }
             }
         }
 
@@ -272,17 +237,6 @@ allprojects {
                 }
             }
 
-            if (rootProject.target == "legacy-fabric") {
-                remap(configurations.ornitheImplementation) {
-                    namespace("calamus")
-
-                    mixinRemap {
-                        enableBaseMixin()
-                        enableMixinExtra()
-                    }
-                }
-            }
-
             remap(configurations.mcpImplementation) {
                 namespace("official")
             }
@@ -295,9 +249,6 @@ allprojects {
     }
 
     dependencies {
-        if (rootProject.target == "legacy-fabric") {
-            implementation("com.google.guava:guava:12.0.1")
-        }
         implementation("fmllibs:argo:2.25")
 
         modImplementation("com.github.thecatcore.CursedMixinExtensions:fabric:1.0.0") {
@@ -313,10 +264,6 @@ allprojects {
 //            exclude(module: 'fabric-loader')
 //        }
         modImplementation("maven.modrinth:spasm:0.2")
-
-        modImplementation("com.github.thecatcore:WFVAIO:1.2.1") {
-            exclude(module: 'fabric-loader')
-        }
 
         modImplementation(annotationProcessor("com.github.bawnorton.mixinsquared:mixinsquared-fabric:0.3.7-beta.3"))
         implementation("net.ornithemc:conditional-mixin:1.0.0")
@@ -394,14 +341,14 @@ dependencies {
 modrinth {
     token = System.getenv("MODRINTH_TOKEN") == null ? "dev" : System.getenv("MODRINTH_TOKEN") // This is the default. Remember to have the MODRINTH_TOKEN environment variable set or else this will fail, or set it to whatever you want - just make sure it stays private!
     projectId = "JpHZ1Cyv" // This can be the project ID or the slug. Either will work!
-    versionNumber = project.version + "+" + project.minecraft_version + "+" + project.target
-    versionName = project.version + "+" + project.minecraft_version + "+" + project.target
+    versionNumber = project.version + "+" + project.minecraft_version + "+" + "ornithe"
+    versionName = project.version + "+" + project.minecraft_version + "+" + "ornithe"
     changelog = """
 - [Ornithe] Update OSL Compatibility to 0.27
 """
     uploadFile = remapJar
     gameVersions = [project.minecraft_version] // Must be an array, even with only one version
-    loaders.add(project.target)
+    loaders.add("ornithe")
     dependencies { // A special DSL for creating dependencies
         // scope.type
         // The scope can be `required`, `optional`, `incompatible`, or `embedded`
@@ -415,10 +362,8 @@ modrinth {
         optional.project("codechicken-core")
         optional.project("nei")
 
-        if (project.target == "ornithe") {
-            optional.project("osl")
-            optional.project("modmenu-ornithe")
-            optional.project("moehreag-legacy-lwjgl3")
-        }
+        optional.project("osl")
+        optional.project("modmenu-ornithe")
+        optional.project("moehreag-legacy-lwjgl3")
     }
 }
