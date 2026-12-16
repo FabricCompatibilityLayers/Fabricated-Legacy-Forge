@@ -232,9 +232,8 @@ public class DimensionManager
         for (int id : unloadQueue) {
             try {
                 worlds.get(id).saveAllChunks(true, null);
-            } catch (Exception e) {
-                if (e instanceof MinecraftException) e.printStackTrace();
-                else throw e;
+            } catch (MinecraftException e) {
+                e.printStackTrace();
             }
             MinecraftForge.EVENT_BUS.post(new WorldEvent.Unload(worlds.get(id)));
             ((WorldServer)worlds.get(id)).flush();
