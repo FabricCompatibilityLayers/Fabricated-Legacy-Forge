@@ -8,6 +8,7 @@ import javax.inject.Inject;
 import org.gradle.api.Project;
 import org.gradle.api.artifacts.Configuration;
 import org.gradle.api.artifacts.Dependency;
+import org.gradle.api.file.RegularFile;
 import org.gradle.api.provider.Provider;
 
 import net.fabricmc.loom.LoomGradleExtension;
@@ -78,6 +79,16 @@ public abstract class FlfExtension {
 			return FlfMappingsJson.create(LoomGradleExtension.get(project).getMappingConfiguration().tinyMappings,
 					entries == null ? "" : entries.toString());
 		});
+	}
+
+	/**
+	 * The access widener at {@code output}, generated from the legacy access transformer {@code accessTransformer}
+	 * merged with the project's {@code fabric-specific.classtweaker}, see {@link AccessTransformerWidener}.
+	 * Generated when first queried, which Loom does once it has set up the mappings.
+	 */
+	public Provider<RegularFile> accessWidenerFromAt(Object accessTransformer, Object output) {
+		AccessTransformerWidener widener = new AccessTransformerWidener(project, project.file(accessTransformer), project.file(output));
+		return project.getLayout().file(project.provider(widener::get));
 	}
 
 	private PloceusGradleExtensionApi ploceus() {

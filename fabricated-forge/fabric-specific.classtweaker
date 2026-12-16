@@ -1,4 +1,4 @@
-accessWidener	v2	named
+classTweaker	v2	named
 
 accessible method net/minecraft/src/BlockFlower canThisPlantGrowOnThisBlockID (I)Z
 accessible field net/minecraft/src/Entity rand Ljava/util/Random;
@@ -13,3 +13,4 @@ accessible field net/minecraft/src/WeightedRandomItem itemWeight I
 accessible field net/minecraft/src/World spawnHostileMobs Z
 accessible field net/minecraft/src/World spawnPeacefulMobs Z
 accessible field net/minecraft/src/AnvilChunkLoader chunkSaveLocation Ljava/io/File;
+extendable	method	net/minecraft/src/Item	getIconIndex	(Lnet/minecraft/src/ItemStack;)I
