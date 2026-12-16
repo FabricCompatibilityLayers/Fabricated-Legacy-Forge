@@ -5,7 +5,6 @@
  */
 package io.github.fabriccompatibilitylayers.fabricatedforge.mixin.common;
 
-import io.github.fabriccompatibilitylayers.fabricatedforge.extension.common.IPlantableBlockExtension;
 import net.minecraft.src.Block;
 import net.minecraft.src.BlockReed;
 import net.minecraft.src.Material;
@@ -15,7 +14,7 @@ import net.minecraftforge.common.IPlantable;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(BlockReed.class)
-public abstract class BlockReedMixin extends Block implements IPlantable, IPlantableBlockExtension {
+public abstract class BlockReedMixin extends Block implements IPlantable {
     public BlockReedMixin(int par1, Material par2Material) {
         super(par1, par2Material);
     }

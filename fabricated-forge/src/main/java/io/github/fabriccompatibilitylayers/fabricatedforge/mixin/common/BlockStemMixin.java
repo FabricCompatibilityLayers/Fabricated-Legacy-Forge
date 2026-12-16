@@ -7,9 +7,9 @@ package io.github.fabriccompatibilitylayers.fabricatedforge.mixin.common;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import io.github.fabriccompatibilitylayers.fabricatedforge.extension.common.BlockExtension;
-import io.github.fabriccompatibilitylayers.fabricatedforge.extension.common.IPlantableBlockExtension;
 import net.minecraft.src.*;
 import net.minecraftforge.common.ForgeDirection;
+import net.minecraftforge.common.IPlantable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import java.util.ArrayList;
 
 @Mixin(BlockStem.class)
-public abstract class BlockStemMixin extends BlockFlower implements IPlantableBlockExtension {
+public abstract class BlockStemMixin extends BlockFlower implements IPlantable {
     @Shadow private Block fruitType;
 
     protected BlockStemMixin(int par1, int par2, Material par3Material) {

@@ -5,15 +5,15 @@
  */
 package io.github.fabriccompatibilitylayers.fabricatedforge.mixin.common;
 
-import io.github.fabriccompatibilitylayers.fabricatedforge.extension.common.IPlantableBlockExtension;
 import net.minecraft.src.*;
+import net.minecraftforge.common.IPlantable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 
 import java.util.ArrayList;
 
 @Mixin(BlockNetherStalk.class)
-public abstract class BlockNetherStalkMixin extends BlockFlower implements IPlantableBlockExtension {
+public abstract class BlockNetherStalkMixin extends BlockFlower implements IPlantable {
     protected BlockNetherStalkMixin(int par1, int par2, Material par3Material) {
         super(par1, par2, par3Material);
     }
