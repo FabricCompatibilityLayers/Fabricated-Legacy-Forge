@@ -1,9 +1,9 @@
 import com.diffplug.spotless.LineEnding
-import groovy.json.JsonOutput
 
 plugins {
     id 'java'
-    id 'xyz.wagyourtail.unimined' version '1.4.2-SNAPSHOT' apply false
+    // Applies Loom and Ploceus, see build-logic
+    id 'flf.loom'
     id 'com.diffplug.spotless' version '7.2.1' apply false
     id "com.modrinth.minotaur" version "2.+"
 }
@@ -37,66 +37,37 @@ def ornitheLibraries = [
 ]
 
 allprojects {
-    apply(plugin: "xyz.wagyourtail.unimined")
+    apply(plugin: "flf.loom")
     apply(plugin: "com.diffplug.spotless")
-
-    def buildFlfMappingsJson = { proj ->
-        def raw = proj.hasProperty('flf_mappings') ? proj.flf_mappings as String : ''
-        if (raw.isEmpty() || proj.unimined.minecrafts.isEmpty()) return '{}'
-
-        def mc = proj.unimined.minecrafts.values().first()
-        // Accessing devNamespace triggers runBlocking { resolve() } if not yet done
-        def devNs = mc.mappings.devNamespace
-        def tree = mc.mappings.resolved
-        def officialNs = mc.mappings.unmappedNs.first()
-
-        // classesIter() avoids two dead ends:
-        //  - tree.getClass() is hijacked by Groovy's metaclass (Object.getClass() intercept)
-        //  - InternalName.Companion.read(String, boolean) can't be called from Groovy
-        //    because value-class-mangled method names aren't reachable via reflection either
-        // Build a lookup map up front so we only pay the iteration cost once.
-        def classLookup = [:]  // dev class name (String) -> [official name, ClassNode supplier]
-        tree.classesIter().each { pair ->
-            def devName = pair.first.get(devNs)?.toString()
-            if (devName != null) {
-                classLookup[devName] = [pair.first.get(officialNs)?.toString() ?: devName, pair.second]
-            }
-        }
-
-        def result = [:]
-        raw.split(',').each { String entry ->
-            entry = entry.trim()
-            int dot = entry.indexOf('.')
-            if (dot > 0) {
-                def className = entry.substring(0, dot)
-                def memberInfo = entry.substring(dot + 1)
-                def info = classLookup[className]
-                def mappedClass = info ? info[0] : className
-                // classNode.getFields(ns, name, desc) is invisible to Groovy because `fields` is
-                // also a property name — access the property directly and filter manually instead
-                def classNode = info ? info[1].invoke() : null
-                def fields = classNode?.fields?.resolve()?.findAll { it.getName(devNs) == memberInfo } ?: []
-                def mappedField = fields ? (fields.first().getName(officialNs)?.toString() ?: memberInfo) : memberInfo
-                result[entry] = "${mappedClass}.${mappedField}"
-            } else {
-                result[entry] = classLookup[entry] ? classLookup[entry][0] : entry
-            }
-        }
-
-        return "\", \"flf:mappings\": " + JsonOutput.toJson(result) + ", \"dummy\": \""
-    }
 
     version project.version
 
-    unimined.useGlobalCache = false
-
-    unimined.neoForgedMaven()
-    unimined.ornitheMaven()
-    unimined.quiltMaven()
-    unimined.modrinthMaven()
-    unimined.jitpack()
-
     repositories {
+        exclusiveContent {
+            forRepository {
+                maven {
+                    name = 'Modrinth'
+                    url = 'https://api.modrinth.com/maven'
+                }
+            }
+            filter {
+                includeGroup 'maven.modrinth'
+            }
+        }
+        maven {
+            name = 'JitPack'
+            url = 'https://jitpack.io'
+            content {
+                includeGroupByRegex 'com\\.github\\..*'
+            }
+        }
+        maven {
+            name = 'Legacy Fabric'
+            url = 'https://maven.legacyfabric.net'
+            content {
+                includeGroupByRegex 'net\\.legacyfabric(\\..*)?'
+            }
+        }
         ivy {
             name = "fmllibs"
             url = "https://maven.wagyourtail.xyz/releases/fmllibs/"
@@ -116,139 +87,39 @@ allprojects {
         }
         flatDir {
             dirs rootProject.rootDir.toString() + "/mods"
-            group("mods")
+            content {
+                includeGroup("mods")
+            }
         }
 
         mavenLocal()
     }
 
-    configurations {
-        mcpImplementation
-        mcpAtImplementation
-        modImplementation.extendsFrom mcpImplementation
-        modImplementation.extendsFrom mcpAtImplementation
-    }
-
-    unimined.minecraft(sourceSets.main, true) {
-        version project.minecraft_version
-
-        mappings {
-            ornitheGenVersion = 2
-            calamus()
-
-            forgeBuiltinMCP(project.forge_version)
-
-            stubs(["official", "searge", "calamus", "forgeMCP"]) {
-                k("", "net/minecraft/src/", "net/minecraft/unmapped/", "net/minecraft/src/")
-                c("BaseMod", "net/minecraft/src/BaseMod", "net/minecraft/unmapped/BaseMod", "net/minecraft/src/BaseMod")
-                c("EntityRendererProxy", "net/minecraft/src/EntityRendererProxy", "net/minecraft/unmapped/EntityRendererProxy", "net/minecraft/src/EntityRendererProxy")
-                c("FMLRenderAccessLibrary", "net/minecraft/src/FMLRenderAccessLibrary", "net/minecraft/unmapped/FMLRenderAccessLibrary", "net/minecraft/src/FMLRenderAccessLibrary")
-                c("MLProp", "net/minecraft/src/MLProp", "net/minecraft/unmapped/MLProp", "net/minecraft/src/MLProp")
-                c("ModLoader", "net/minecraft/src/ModLoader", "net/minecraft/unmapped/ModLoader", "net/minecraft/src/ModLoader")
-                c("ModTextureAnimation", "net/minecraft/src/ModTextureAnimation", "net/minecraft/unmapped/ModTextureAnimation", "net/minecraft/src/ModTextureAnimation")
-                c("ModTextureStatic", "net/minecraft/src/ModTextureStatic", "net/minecraft/unmapped/ModTextureStatic", "net/minecraft/src/ModTextureStatic")
-                c("TradeEntry", "net/minecraft/src/TradeEntry", "net/minecraft/unmapped/TradeEntry", "net/minecraft/src/TradeEntry")
-
-                // argo
-                c("ala", "relocated/argo/format/CompactJsonFormatter", "net/minecraft/unmapped/C_98947689", "relocated/argo/format/CompactJsonFormatter")
-                c("alb", "relocated/argo/format/CompactJsonFormatter_JsonNodeType", "net/minecraft/unmapped/C_29312769", "relocated/argo/format/CompactJsonFormatter_JsonNodeType")
-                c("alc", "relocated/argo/format/JsonEscapedString", "net/minecraft/unmapped/C_73364496", "relocated/argo/format/JsonEscapedString")
-                c("ald", "relocated/argo/format/JsonFormatter", "net/minecraft/unmapped/C_96191056", "relocated/argo/format/JsonFormatter")
-                c("ale", "relocated/argo/jdom/ChainedFunctor", "net/minecraft/unmapped/C_42620053", "relocated/argo/jdom/ChainedFunctor")
-                c("alf", "relocated/argo/jdom/Functor", "net/minecraft/unmapped/C_18530764", "relocated/argo/jdom/Functor")
-                c("alg", "relocated/argo/jdom/JdomParser", "net/minecraft/unmapped/C_45909191", "relocated/argo/jdom/JdomParser")
-                c("alh", "relocated/argo/jdom/JsonArray", "net/minecraft/unmapped/C_80301944", "relocated/argo/jdom/JsonArray")
-                c("ali", "relocated/argo/jdom/JsonArray_NodeList", "net/minecraft/unmapped/C_58338291", "relocated/argo/jdom/JsonArray_NodeList")
-                c("alj", "relocated/argo/jdom/JsonArrayNodeBuilder", "net/minecraft/unmapped/C_62054333", "relocated/argo/jdom/JsonArrayNodeBuilder")
-                c("alk", "relocated/argo/jdom/JsonConstants", "net/minecraft/unmapped/C_34240353", "relocated/argo/jdom/JsonConstants")
-                c("all", "relocated/argo/jdom/JsonFieldBuilder", "net/minecraft/unmapped/C_52414917", "relocated/argo/jdom/JsonFieldBuilder")
-                c("alm", "relocated/argo/jdom/JsonListenerToJdomAdapter", "net/minecraft/unmapped/C_62514435", "relocated/argo/jdom/JsonListenerToJdomAdapter")
-                c("aln", "relocated/argo/jdom/JsonListenerToJdomAdapter_Array", "net/minecraft/unmapped/C_93410249", "relocated/argo/jdom/JsonListenerToJdomAdapter_Array")
-                c("alo", "relocated/argo/jdom/JsonListenerToJdomAdapter_Object", "net/minecraft/unmapped/C_46316363", "relocated/argo/jdom/JsonListenerToJdomAdapter_Object")
-                c("alp", "relocated/argo/jdom/JsonListenerToJdomAdapter_Field", "net/minecraft/unmapped/C_35499707", "relocated/argo/jdom/JsonListenerToJdomAdapter_Field")
-                c("alq", "relocated/argo/jdom/JsonListenerToJdomAdapter_NodeContainer", "net/minecraft/unmapped/C_30782412", "relocated/argo/jdom/JsonListenerToJdomAdapter_NodeContainer")
-                c("alr", "relocated/argo/jdom/JsonNode", "net/minecraft/unmapped/C_49105368", "relocated/argo/jdom/JsonNode")
-                c("als", "relocated/argo/jdom/JsonNodeBuilder", "net/minecraft/unmapped/C_18368714", "relocated/argo/jdom/JsonNodeBuilder")
-                c("alt", "relocated/argo/jdom/JsonNodeBuilders", "net/minecraft/unmapped/C_76028712", "relocated/argo/jdom/JsonNodeBuilders")
-                c("alu", "relocated/argo/jdom/JsonNodeBuilders_Null", "net/minecraft/unmapped/C_87562732", "relocated/argo/jdom/JsonNodeBuilders_Null")
-                c("alv", "relocated/argo/jdom/JsonNodeBuilders_True", "net/minecraft/unmapped/C_70104989", "relocated/argo/jdom/JsonNodeBuilders_True")
-                c("alw", "relocated/argo/jdom/JsonNodeBuilders_False", "net/minecraft/unmapped/C_20232373", "relocated/argo/jdom/JsonNodeBuilders_False")
-                c("alx", "relocated/argo/jdom/JsonNodeDoesNotMatchChainedJsonNodeSelectorException", "net/minecraft/unmapped/C_32029965", "relocated/argo/jdom/JsonNodeDoesNotMatchChainedJsonNodeSelectorException")
-                c("aly", "relocated/argo/jdom/JsonNodeDoesNotMatchJsonNodeSelectorException", "net/minecraft/unmapped/C_75444724", "relocated/argo/jdom/JsonNodeDoesNotMatchJsonNodeSelectorException")
-                c("alz", "relocated/argo/jdom/JsonNodeDoesNotMatchPathElementsException", "net/minecraft/unmapped/C_01635068", "relocated/argo/jdom/JsonNodeDoesNotMatchPathElementsException")
-                c("ama", "relocated/argo/jdom/JsonNodeFactories", "net/minecraft/unmapped/C_74529266", "relocated/argo/jdom/JsonNodeFactories")
-                c("amb", "relocated/argo/jdom/JsonNodeSelector", "net/minecraft/unmapped/C_03367835", "relocated/argo/jdom/JsonNodeSelector")
-                c("amc", "relocated/argo/jdom/JsonNodeSelectors", "net/minecraft/unmapped/C_41874688", "relocated/argo/jdom/JsonNodeSelectors")
-                c("amd", "relocated/argo/jdom/JsonNodeSelectors_String", "net/minecraft/unmapped/C_64509670", "relocated/argo/jdom/JsonNodeSelectors_String")
-                c("ame", "relocated/argo/jdom/JsonNodeSelectors_Object", "net/minecraft/unmapped/C_13412947", "relocated/argo/jdom/JsonNodeSelectors_Object")
-                c("amf", "relocated/argo/jdom/JsonNodeSelectors_Field", "net/minecraft/unmapped/C_64730384", "relocated/argo/jdom/JsonNodeSelectors_Field")
-                c("amg", "relocated/argo/jdom/JsonNodeSelectors_Element", "net/minecraft/unmapped/C_00522450", "relocated/argo/jdom/JsonNodeSelectors_Element")
-                c("amh", "relocated/argo/jdom/JsonNodeSelectors_Array", "net/minecraft/unmapped/C_59435135", "relocated/argo/jdom/JsonNodeSelectors_Array")
-                c("ami", "relocated/argo/jdom/JsonNodeType", "net/minecraft/unmapped/C_74834866", "relocated/argo/jdom/JsonNodeType")
-                c("amj", "relocated/argo/jdom/JsonNumberNode", "net/minecraft/unmapped/C_51673989", "relocated/argo/jdom/JsonNumberNode")
-                c("amk", "relocated/argo/jdom/JsonNumberNodeBuilder", "net/minecraft/unmapped/C_24101837", "relocated/argo/jdom/JsonNumberNodeBuilder")
-                c("aml", "relocated/argo/jdom/JsonObject", "net/minecraft/unmapped/C_05749010", "relocated/argo/jdom/JsonObject")
-                c("amm", "relocated/argo/jdom/JsonObjectNodeBuilder", "net/minecraft/unmapped/C_32542459", "relocated/argo/jdom/JsonObjectNodeBuilder")
-                c("amn", "relocated/argo/jdom/JsonObjectNodeBuilder_List", "net/minecraft/unmapped/C_28308777", "relocated/argo/jdom/JsonObjectNodeBuilder_List")
-                c("amo", "relocated/argo/jdom/JsonRootNode", "net/minecraft/unmapped/C_35971787", "relocated/argo/jdom/JsonRootNode")
-                c("amp", "relocated/argo/jdom/JsonStringNode", "net/minecraft/unmapped/C_65175111", "relocated/argo/jdom/JsonStringNode")
-                c("amq", "relocated/argo/jdom/JsonStringNodeBuilder", "net/minecraft/unmapped/C_64153253", "relocated/argo/jdom/JsonStringNodeBuilder")
-                c("amr", "relocated/argo/jdom/LeafFunctor", "net/minecraft/unmapped/C_46912152", "relocated/argo/jdom/LeafFunctor")
-                c("ams", "relocated/argo/saj/InvalidSyntaxException", "net/minecraft/unmapped/C_90210845", "relocated/argo/saj/InvalidSyntaxException")
-                c("amt", "relocated/argo/saj/JsonListener", "net/minecraft/unmapped/C_23604545", "relocated/argo/saj/JsonListener")
-                c("amu", "relocated/argo/saj/PositionTrackingPushbackReader", "net/minecraft/unmapped/C_72876972", "relocated/argo/saj/PositionTrackingPushbackReader")
-                c("amv", "relocated/argo/saj/SajParser", "net/minecraft/unmapped/C_84170137", "relocated/argo/saj/SajParser")
-                c("amw", "relocated/argo/saj/ThingWithPosition", "net/minecraft/unmapped/C_34685111", "relocated/argo/saj/ThingWithPosition")
-            }
-        }
-
-        ornitheFabric {
-            loader project.fabric_loader_version
-
-            if (project.hasProperty("access_widener") && !project.access_widener.isEmpty()) {
-                accessWidener(project.file(project.access_widener))
-//                afterEvaluate {
-//                    mergeAws([
-//                            atLegacy2aw(project.file(project.access_transformer), project.file("converted_at.accesswidener"), "official"),
-//                            project.file("fabric-specific.accesswidener")
-//                    ], project.mappings)
-//                }
-            }
+    loom {
+        if (project.hasProperty("access_widener") && !project.access_widener.isEmpty()) {
+            accessWidenerPath = project.file(project.access_widener)
         }
 
         runs {
-            config("client") {
-                jvmArgs += "-Dfabric-mod-remapper-api.dev"
+            all {
+                // Loom only generates IDE runs for the root project by default, every subproject has its own
+                ideConfigGenerated(true)
             }
-            config("server") {
-                jvmArgs += "-Dfabric-mod-remapper-api.dev"
+            client {
+                vmArg "-Dfabric-mod-remapper-api.dev"
             }
-        }
-
-        minecraftRemapper.config {
-            ignoreFieldDesc(true)
-        }
-
-        mods {
-            modImplementation {
-                mixinRemap {
-                    enableBaseMixin()
-                    enableMixinExtra()
-                }
-            }
-
-            remap(configurations.mcpImplementation) {
-                namespace("official")
-            }
-
-            remap(configurations.mcpAtImplementation) {
-                namespace("official")
-                remapAtToLegacy = true
+            server {
+                vmArg "-Dfabric-mod-remapper-api.dev"
             }
         }
     }
 
     dependencies {
+        minecraft "com.mojang:minecraft:${project.minecraft_version}"
+        // fabricated-fml is written against the raw SRG names, the other projects against MCP names
+        mappings flf.forgeMappings(project.forge_version, project.findProperty("dev_mappings") ?: "mcp")
+        modImplementation "net.fabricmc:fabric-loader:${project.fabric_loader_version}"
+
         implementation("fmllibs:argo:2.25")
 
         modImplementation("com.github.thecatcore.CursedMixinExtensions:fabric:1.0.0") {
@@ -260,12 +131,10 @@ allprojects {
 //        // Local version of MRAPI
 //        modImplementation("io.github.fabriccompatibilitylayers:mod-remapping-api:1.30.0")
 
-//        modImplementation(fabricApi.legacyFabricModule("legacy-fabric-logger-api-v1", "${project.legacyfabric_version}+${project.minecraft_version}")) {
-//            exclude(module: 'fabric-loader')
-//        }
         modImplementation("maven.modrinth:spasm:0.2")
 
-        modImplementation(annotationProcessor("com.github.bawnorton.mixinsquared:mixinsquared-fabric:0.3.7-beta.3"))
+        modImplementation("com.github.bawnorton.mixinsquared:mixinsquared-fabric:0.3.7-beta.3")
+        annotationProcessor("com.github.bawnorton.mixinsquared:mixinsquared-fabric:0.3.7-beta.3")
         implementation("net.ornithemc:conditional-mixin:1.0.0")
 
         ornitheLibraries.forEach {
@@ -280,12 +149,13 @@ allprojects {
 
     processResources {
         def proj = project
+        def flfMappings = proj.flf.mappingsJson()
         inputs.property "version", proj.version
         inputs.property "fabric_loader_version", proj.fabric_loader_version
         inputs.property "mc_version", proj.minecraft_version
         inputs.property "mrapi_version", proj.mod_remapping_api
         inputs.property "osl_version", proj.osl_version
-        inputs.property "flf_mappings", provider { buildFlfMappingsJson(proj) }
+        inputs.property "flf_mappings", flfMappings
 
         filesMatching("fabric.mod.json") {
             expand "version": proj.version,
@@ -293,7 +163,7 @@ allprojects {
                     "mc_version": rootProject.minecraft_version,
                     "mrapi_version": rootProject.mod_remapping_api,
                     "osl_version": proj.osl_version,
-                    "flf_mappings": buildFlfMappingsJson(proj)
+                    "flf_mappings": flfMappings.get()
         }
     }
 
@@ -314,16 +184,9 @@ allprojects {
         from(rootProject.file("licensing.md"))
     }
 
-    tasks.withType(JavaCompile) {
+    tasks.withType(JavaCompile).configureEach {
         options.deprecation = true
     }
-}
-
-unimined.minecraft {
-}
-
-subprojects.forEach {
-    remapJar.dependsOn("${it.path}:remapJar")
 }
 
 dependencies {
@@ -331,10 +194,8 @@ dependencies {
     include("com.github.bawnorton.mixinsquared:mixinsquared-fabric:0.3.7-beta.3")
     include("net.ornithemc:conditional-mixin:1.0.0")
 
-    afterEvaluate {
-        subprojects.forEach {
-            include(project(path: "${it.path}", configuration: 'production'))
-        }
+    subprojects.forEach {
+        include(project(path: "${it.path}", configuration: 'production'))
     }
 }
 

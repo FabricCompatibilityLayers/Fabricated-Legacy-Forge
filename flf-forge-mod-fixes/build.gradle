@@ -1,10 +1,3 @@
-unimined.minecraft {
-//    mappings {
-//        devFallbackNamespace("searge")
-//        devNamespace("forgeMCP")
-//    }
-}
-
 configurations {
     production
 }
@@ -14,14 +7,13 @@ artifacts {
 }
 
 dependencies {
-    implementation(project(":fabricated-fml"))
-    implementation(project(":fabricated-forge"))
-    implementation(project(":flf-fabric-mod-fixes"))
+    implementation(project(path: ":fabricated-fml", configuration: "namedElements"))
+    implementation(project(path: ":fabricated-forge", configuration: "namedElements"))
+    implementation(project(path: ":flf-fabric-mod-fixes", configuration: "namedElements"))
 
-    fabricApi.osl(2, project.minecraft_version, project.osl_version).forEach {
-        if (!it.contains("networking")) modImplementation(it)
-    }
+    flf.dependOsl(project.osl_version, ["networking"])
 
+    // Forge mods, remapped from official to named by build-logic
     mcpImplementation("maven.modrinth:codechicken-core:0.6.5")
     mcpAtImplementation("maven.modrinth:nei:1.4.0.5")
 

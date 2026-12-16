@@ -1,8 +1,4 @@
-unimined.minecraft {
-    mappings {
-        devNamespace("searge")
-    }
-}
+// Written against raw SRG names, see dev_mappings in gradle.properties
 
 configurations {
     production
@@ -10,15 +6,6 @@ configurations {
 
 artifacts {
     production remapJar
-}
-
-remapJar {
-    remapAccessTransformer.set(false)
-
-    mixinRemap {
-        enableBaseMixin()
-        enableMixinExtra()
-    }
 }
 
 import com.diffplug.gradle.spotless.JavaExtension

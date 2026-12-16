@@ -44,12 +44,10 @@ accessible	field	net/minecraft/src/NetServerHandler	ticksForFloatKick	I
 accessible	field	net/minecraft/src/EntityEnderman	carriableBlocks	[Z
 accessible	method	net/minecraft/src/EntityPlayer	joinEntityItemWithWorld	(Lnet/minecraft/src/EntityItem;)V
 accessible	method	net/minecraft/src/EntityPlayer	closeScreen	()V
-accessible	method	net/minecraft/src/ItemAxe	<init>	()V
 accessible	field	net/minecraft/src/ItemAxe	blocksEffectiveAgainst	[Lnet/minecraft/src/Block;
 accessible	method	net/minecraft/src/Item	setMaxDamage	(I)Lnet/minecraft/src/Item;
 accessible	method	net/minecraft/src/Item	getIconIndex	(Lnet/minecraft/src/ItemStack;)I
 extendable	method	net/minecraft/src/Item	getIconIndex	(Lnet/minecraft/src/ItemStack;)I
-accessible	method	net/minecraft/src/ItemPickaxe	<init>	()V
 accessible	field	net/minecraft/src/ItemPickaxe	blocksEffectiveAgainst	[Lnet/minecraft/src/Block;
 accessible	field	net/minecraft/src/ItemSpade	blocksEffectiveAgainst	[Lnet/minecraft/src/Block;
 accessible	field	net/minecraft/src/StructureMineshaftPieces	mineshaftChestContents	[Lnet/minecraft/src/WeightedRandomChestContent;

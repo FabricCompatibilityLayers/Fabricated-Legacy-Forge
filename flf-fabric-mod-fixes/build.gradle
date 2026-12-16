@@ -1,10 +1,3 @@
-unimined.minecraft {
-//    mappings {
-//        devFallbackNamespace("searge")
-//        devNamespace("forgeMCP")
-//    }
-}
-
 configurations {
     production
 }
@@ -14,16 +7,14 @@ artifacts {
 }
 
 dependencies {
-    implementation(project(":fabricated-fml"))
-    implementation(project(":fabricated-forge"))
+    implementation(project(path: ":fabricated-fml", configuration: "namedElements"))
+    implementation(project(path: ":fabricated-forge", configuration: "namedElements"))
 
     modImplementation("net.legacyfabric.ornithed.legacy-fabric-api:legacy-fabric-api:${project.legacyfabric_version}+${project.minecraft_version}") {
         exclude(module: 'fabric-loader')
     }
 
-    fabricApi.osl(2, project.minecraft_version, project.osl_version).forEach {
-        if (!it.contains("networking")) modImplementation(it)
-    }
+    flf.dependOsl(project.osl_version, ["networking"])
 
     modImplementation("com.terraformersmc:modmenu:${project.modmenu_version}+mc${project.minecraft_version}") {
         exclude(group: 'net.ornithemc')
