@@ -6,7 +6,11 @@
 package io.github.fabriccompatibilitylayers.fabricatedfml.extension.common;
 
 public interface MapDataExtension {
-    int getDimensionId();
+    default int getDimensionId() {
+        throw new UnsupportedOperationException("This method is not implemented.");
+    }
 
-    void setDimensionId(int dimensionId);
+    default void setDimensionId(int dimensionId) {
+        throw new UnsupportedOperationException("This method is not implemented.");
+    }
 }

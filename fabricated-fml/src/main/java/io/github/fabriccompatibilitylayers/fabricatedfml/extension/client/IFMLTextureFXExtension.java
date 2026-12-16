@@ -10,11 +10,23 @@ import cpw.mods.fml.client.ITextureFX;
 import java.util.logging.Logger;
 
 public interface IFMLTextureFXExtension extends ITextureFX {
-    void setup();
+    default void setup() {
+        throw new UnsupportedOperationException("This method is not implemented.");
+    }
 
-    int getTileSizeBase();
-    int getTileSizeMask();
-    int getTileSizeSquare();
-    int getTileSizeSquareMask();
-    Logger getLogger();
+    default int getTileSizeBase() {
+        throw new UnsupportedOperationException("This method is not implemented.");
+    }
+    default int getTileSizeMask() {
+        throw new UnsupportedOperationException("This method is not implemented.");
+    }
+    default int getTileSizeSquare() {
+        throw new UnsupportedOperationException("This method is not implemented.");
+    }
+    default int getTileSizeSquareMask() {
+        throw new UnsupportedOperationException("This method is not implemented.");
+    }
+    default Logger getLogger() {
+        throw new UnsupportedOperationException("This method is not implemented.");
+    }
 }

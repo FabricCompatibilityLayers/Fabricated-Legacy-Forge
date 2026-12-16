@@ -6,5 +6,7 @@
 package io.github.fabriccompatibilitylayers.fabricatedfml.extension.common;
 
 public interface NetLoginHandlerExtension extends NetHandlerExtension {
-    void completeConnection(String var1);
+    default void completeConnection(String var1) {
+        throw new UnsupportedOperationException("This method is not implemented.");
+    }
 }

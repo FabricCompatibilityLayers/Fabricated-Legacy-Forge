@@ -65,8 +65,8 @@ public class OpenGuiPacket extends FMLPacket
     @Override
     public void execute(NetworkManager network, FMLNetworkHandler handler, NetHandler netHandler, String userName)
     {
-        EntityPlayer player = ((NetHandlerExtension) netHandler).getPlayer();
-        ((FMLEntityPlayerExtension) player).openGui(networkId, modGuiId, player.field_70170_p, x, y, z);
+        EntityPlayer player = netHandler.getPlayer();
+        player.openGui(networkId, modGuiId, player.field_70170_p, x, y, z);
         player.field_71070_bA.field_75152_c = windowId;
     }
 

@@ -9,5 +9,7 @@ import io.github.fabriccompatibilitylayers.fabricatedfml.extension.common.NetHan
 import net.minecraft.src.Packet131MapData;
 
 public interface NetClientHandlerExtension extends NetHandlerExtension {
-    void fmlPacket131Callback(Packet131MapData p_72494_1_);
+    default void fmlPacket131Callback(Packet131MapData p_72494_1_) {
+        throw new UnsupportedOperationException("This method is not implemented.");
+    }
 }

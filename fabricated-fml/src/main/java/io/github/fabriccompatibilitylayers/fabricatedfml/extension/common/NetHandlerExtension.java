@@ -9,6 +9,11 @@ import net.minecraft.src.EntityPlayer;
 import net.minecraft.src.Packet250CustomPayload;
 
 public interface NetHandlerExtension {
-    void handleVanilla250Packet(Packet250CustomPayload payload);
-    EntityPlayer getPlayer();
+    default void handleVanilla250Packet(Packet250CustomPayload payload) {
+        throw new UnsupportedOperationException("This method is not implemented.");
+    }
+
+    default EntityPlayer getPlayer() {
+        throw new UnsupportedOperationException("This method is not implemented.");
+    }
 }

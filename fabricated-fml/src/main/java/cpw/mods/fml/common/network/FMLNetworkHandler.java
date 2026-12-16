@@ -83,7 +83,7 @@ public class FMLNetworkHandler
 
         if (target.startsWith("MC|"))
         {
-            ((NetHandlerExtension) handler).handleVanilla250Packet(packet);
+            handler.handleVanilla250Packet(packet);
         }
         if (target.equals("FML"))
         {
@@ -110,7 +110,7 @@ public class FMLNetworkHandler
         }
         else
         {
-            EntityPlayer pl = ((NetHandlerExtension) netHandler).getPlayer();
+            EntityPlayer pl = netHandler.getPlayer();
             if (pl != null)
             {
                 userName = pl.func_70005_c_();
@@ -133,7 +133,7 @@ public class FMLNetworkHandler
             {
                 // No FML on the client
                 FMLLog.fine("Connection from %s rejected - no FML packet received from client", userName);
-                ((NetLoginHandlerExtension) netLoginHandler).completeConnection("You don't have FML installed, you cannot connect to this server");
+                netLoginHandler.completeConnection("You don't have FML installed, you cannot connect to this server");
                 return;
             }
             else
@@ -151,7 +151,7 @@ public class FMLNetworkHandler
             String modKick = NetworkRegistry.instance().connectionReceived(netLoginHandler, netLoginHandler.field_72538_b);
             if (modKick != null)
             {
-                ((NetLoginHandlerExtension) netLoginHandler).completeConnection(modKick);
+                netLoginHandler.completeConnection(modKick);
                 loginStates.remove(netLoginHandler);
                 return;
             }
@@ -168,19 +168,19 @@ public class FMLNetworkHandler
             loginStates.put(netLoginHandler, CONNECTION_VALID);
             break;
         case CONNECTION_VALID:
-            ((NetLoginHandlerExtension) netLoginHandler).completeConnection(null);
+            netLoginHandler.completeConnection(null);
             loginStates.remove(netLoginHandler);
             break;
         case MISSING_MODS_OR_VERSIONS:
-            ((NetLoginHandlerExtension) netLoginHandler).completeConnection("The server requires mods that are absent or out of date on your client");
+            netLoginHandler.completeConnection("The server requires mods that are absent or out of date on your client");
             loginStates.remove(netLoginHandler);
             break;
         case FML_OUT_OF_DATE:
-            ((NetLoginHandlerExtension) netLoginHandler).completeConnection("Your client is not running a new enough version of FML to connect to this server");
+            netLoginHandler.completeConnection("Your client is not running a new enough version of FML to connect to this server");
             loginStates.remove(netLoginHandler);
             break;
         default:
-            ((NetLoginHandlerExtension) netLoginHandler).completeConnection("There was a problem during FML negotiation");
+            netLoginHandler.completeConnection("There was a problem during FML negotiation");
             loginStates.remove(netLoginHandler);
             break;
         }
@@ -201,7 +201,7 @@ public class FMLNetworkHandler
 
         if (kickReason != null)
         {
-            ((NetLoginHandlerExtension) netLoginHandler).completeConnection(kickReason);
+            netLoginHandler.completeConnection(kickReason);
         }
         return kickReason == null;
     }

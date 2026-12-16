@@ -787,7 +787,7 @@ public class ModLoader
     {
         if (handler != null)
         {
-            PacketDispatcher.sendPacketToPlayer(packet, (Player)((NetHandlerExtension) handler).getPlayer());
+            PacketDispatcher.sendPacketToPlayer(packet, (Player) handler.getPlayer());
         }
     }
     public static void serverOpenWindow(EntityPlayerMP player, Container container, int ID, int x, int y, int z)

@@ -194,3 +194,18 @@ accessible	class	net/minecraft/src/ConsoleLogFormatter
 accessible	method	net/minecraft/src/ConsoleLogFormatter	<init>	()V
 accessible	class	net/minecraft/src/NetClientWebTextures
 accessible	method	net/minecraft/src/NetClientWebTextures	<init>	(Lnet/minecraft/src/NetClientHandler;Ljava/lang/String;)V
+transitive-inject-interface	net/minecraft/src/EntityPlayer	io/github/fabriccompatibilitylayers/fabricatedfml/extension/common/FMLEntityPlayerExtension
+transitive-inject-interface	net/minecraft/src/WorldType	io/github/fabriccompatibilitylayers/fabricatedfml/extension/common/FMLWorldTypeExtension
+transitive-inject-interface	net/minecraft/src/MapData	io/github/fabriccompatibilitylayers/fabricatedfml/extension/common/MapDataExtension
+transitive-inject-interface	net/minecraft/src/NetHandler	io/github/fabriccompatibilitylayers/fabricatedfml/extension/common/NetHandlerExtension
+transitive-inject-interface	net/minecraft/src/NetLoginHandler	io/github/fabriccompatibilitylayers/fabricatedfml/extension/common/NetLoginHandlerExtension
+transitive-inject-interface	net/minecraft/src/WorldInfo	io/github/fabriccompatibilitylayers/fabricatedfml/extension/common/WorldInfoExtension
+transitive-inject-interface	net/minecraft/src/NetClientHandler	io/github/fabriccompatibilitylayers/fabricatedfml/extension/client/NetClientHandlerExtension
+transitive-inject-interface	net/minecraft/src/TextureCompassFX	io/github/fabriccompatibilitylayers/fabricatedfml/extension/client/IFMLTextureFXExtension
+transitive-inject-interface	net/minecraft/src/TextureFlamesFX	io/github/fabriccompatibilitylayers/fabricatedfml/extension/client/IFMLTextureFXExtension
+transitive-inject-interface	net/minecraft/src/TextureLavaFX	io/github/fabriccompatibilitylayers/fabricatedfml/extension/client/IFMLTextureFXExtension
+transitive-inject-interface	net/minecraft/src/TextureLavaFlowFX	io/github/fabriccompatibilitylayers/fabricatedfml/extension/client/IFMLTextureFXExtension
+transitive-inject-interface	net/minecraft/src/TexturePortalFX	io/github/fabriccompatibilitylayers/fabricatedfml/extension/client/IFMLTextureFXExtension
+transitive-inject-interface	net/minecraft/src/TextureWatchFX	io/github/fabriccompatibilitylayers/fabricatedfml/extension/client/IFMLTextureFXExtension
+transitive-inject-interface	net/minecraft/src/TextureWaterFX	io/github/fabriccompatibilitylayers/fabricatedfml/extension/client/IFMLTextureFXExtension
+transitive-inject-interface	net/minecraft/src/TextureWaterFlowFX	io/github/fabriccompatibilitylayers/fabricatedfml/extension/client/IFMLTextureFXExtension

@@ -13,25 +13,47 @@ import net.minecraft.src.WorldChunkManager;
 import java.util.Random;
 
 public interface FMLWorldTypeExtension {
-    WorldChunkManager getChunkManager(World world);
+    default WorldChunkManager getChunkManager(World world) {
+        throw new UnsupportedOperationException("This method is not implemented.");
+    }
 
-    IChunkProvider getChunkGenerator(World world);
+    default IChunkProvider getChunkGenerator(World world) {
+        throw new UnsupportedOperationException("This method is not implemented.");
+    }
 
-    int getMinimumSpawnHeight(World world);
+    default int getMinimumSpawnHeight(World world) {
+        throw new UnsupportedOperationException("This method is not implemented.");
+    }
 
-    double getHorizon(World world);
+    default double getHorizon(World world) {
+        throw new UnsupportedOperationException("This method is not implemented.");
+    }
 
-    boolean hasVoidParticles(boolean var1);
+    default boolean hasVoidParticles(boolean var1) {
+        throw new UnsupportedOperationException("This method is not implemented.");
+    }
 
-    double voidFadeMagnitude();
+    default double voidFadeMagnitude() {
+        throw new UnsupportedOperationException("This method is not implemented.");
+    }
 
-    BiomeGenBase[] getBiomesForWorldType();
+    default BiomeGenBase[] getBiomesForWorldType() {
+        throw new UnsupportedOperationException("This method is not implemented.");
+    }
 
-    void addNewBiome(BiomeGenBase biome);
+    default void addNewBiome(BiomeGenBase biome) {
+        throw new UnsupportedOperationException("This method is not implemented.");
+    }
 
-    void removeBiome(BiomeGenBase biome);
+    default void removeBiome(BiomeGenBase biome) {
+        throw new UnsupportedOperationException("This method is not implemented.");
+    }
 
-    boolean handleSlimeSpawnReduction(Random random, World world);
+    default boolean handleSlimeSpawnReduction(Random random, World world) {
+        throw new UnsupportedOperationException("This method is not implemented.");
+    }
 
-    void onGUICreateWorldPress();
+    default void onGUICreateWorldPress() {
+        throw new UnsupportedOperationException("This method is not implemented.");
+    }
 }
