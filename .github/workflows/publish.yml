@@ -21,7 +21,3 @@ jobs:
         run: ./gradlew spotlessCheck build modrinth
         env:
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
-      - name: Publish Legacy Fabric build
-        run: "./gradlew -Ptarget=legacy-fabric clean build modrinth"
-        env:
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
