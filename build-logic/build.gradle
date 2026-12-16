@@ -15,6 +15,8 @@ dependencies {
     implementation "net.fabricmc:mapping-io:${mapping_io_version}"
     implementation "net.fabricmc:tiny-remapper:${tiny_remapper_version}"
     implementation "com.google.code.gson:gson:${gson_version}"
+    // Runtime dependency of Ploceus, used to add the MCP exceptions to the Minecraft jar
+    implementation "net.ornithemc:exceptor:${exceptor_version}"
 }
 
 gradlePlugin {

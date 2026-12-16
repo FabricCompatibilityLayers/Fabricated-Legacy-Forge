@@ -2,7 +2,6 @@ package io.github.fabriccompatibilitylayers.gradle.mappings;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Enumeration;
@@ -45,6 +44,8 @@ public record ForgeMcpMappingsLayer(Supplier<MemoryMappingTree> intermediaryTree
 	private static final int NAMED_ID = 1;
 
 	private static final Pattern PARAM = Pattern.compile("p_(\\d+)_(\\d+)_");
+	// Any parameter of joined.exc: p_<method id, i<constructor id> or method name>_<lv index>_
+	private static final Pattern EXC_PARAM = Pattern.compile("p_.+_(\\d+)_");
 	private static final String ARGO_PACKAGE = "argo/";
 	private static final String RELOCATED_PREFIX = "relocated/";
 
@@ -63,19 +64,21 @@ public record ForgeMcpMappingsLayer(Supplier<MemoryMappingTree> intermediaryTree
 		}
 
 		String srg;
+		List<McpConf.Exc> excs;
 		Csv fields = new Csv();
 		Csv methods = new Csv();
 		Csv params = new Csv();
 
 		try (ZipFile zip = new ZipFile(forgeSrc.toFile())) {
-			srg = read(zip, "joined.srg");
+			srg = McpConf.read(zip, "joined.srg");
+			excs = McpConf.readExc(McpConf.read(zip, "joined.exc"));
 
 			if (mcpNames) {
-				fields.read(read(zip, "fields.csv"));
-				methods.read(read(zip, "methods.csv"));
+				fields.read(McpConf.read(zip, "fields.csv"));
+				methods.read(McpConf.read(zip, "methods.csv"));
 			}
 
-			params.read(read(zip, "params.csv"));
+			params.read(McpConf.read(zip, "params.csv"));
 		}
 
 		MemoryMappingTree stubTree = new MemoryMappingTree();
@@ -151,6 +154,8 @@ public record ForgeMcpMappingsLayer(Supplier<MemoryMappingTree> intermediaryTree
 
 		// SRG method id (the number in func_<id>_<suffix>) -> intermediary methods, to find the methods of parameters
 		Map<String, List<String[]>> methodsById = new HashMap<>();
+		// <srg owner>.<srg name><srg desc> -> intermediary method, to find the methods of joined.exc
+		Map<String, String[]> methodsBySrg = new HashMap<>();
 		Map<String, List<String>> supers = readHierarchy();
 
 		for (String[] parts : methodLines) {
@@ -173,6 +178,7 @@ public record ForgeMcpMappingsLayer(Supplier<MemoryMappingTree> intermediaryTree
 			out.visitDstName(MappedElementKind.METHOD, OFFICIAL_ID, official[1]);
 			out.visitDstName(MappedElementKind.METHOD, NAMED_ID, methods.name(srgName));
 			comment(out, MappedElementKind.METHOD, methods.doc(srgName));
+			methodsBySrg.put(splitMember(parts[3])[0] + "." + srgName + parts[4], intermediary);
 
 			String[] srgParts = srgName.split("_");
 
@@ -182,7 +188,7 @@ public record ForgeMcpMappingsLayer(Supplier<MemoryMappingTree> intermediaryTree
 		}
 
 		for (Map.Entry<String, String> param : params.names.entrySet()) {
-			// p_<method id>_<lv index>_, constructors (p_i<id>_<index>_) cannot be matched to their method
+			// p_<method id>_<lv index>_, the others are matched to their method through joined.exc below
 			Matcher matcher = PARAM.matcher(param.getKey());
 
 			if (!matcher.matches()) continue;
@@ -195,6 +201,51 @@ public record ForgeMcpMappingsLayer(Supplier<MemoryMappingTree> intermediaryTree
 				out.visitMethod(method[1], method[2]);
 				out.visitMethodArg(-1, lvIndex, null);
 				out.visitDstName(MappedElementKind.METHOD_ARG, NAMED_ID, name);
+			}
+		}
+
+		// joined.exc lists the parameters of each method with its signature, which gives the parameters of constructors
+		// (p_i<id>_<lv index>_) and of methods SRG does not rename (p_<name>_<lv index>_) their method
+		Map<String, String> srgClasses = McpConf.srgToOfficialClasses(srg);
+
+		for (McpConf.Exc exc : excs) {
+			String[] intermediary = methodsBySrg.get(exc.owner() + "." + exc.name() + exc.desc());
+			// Not in SRG (constructors, methods that are not obfuscated): the SRG names are the official ones
+			boolean unlisted = intermediary == null;
+
+			if (unlisted) {
+				String officialOwner = srgClasses.get(exc.owner());
+				MappingTree.ClassMapping calamusClass = officialOwner == null ? null : calamus.getClass(officialOwner);
+				if (calamusClass == null) continue;
+
+				String officialDesc = McpConf.mapDesc(exc.desc(), srgClasses);
+				MappingTree.MethodMapping method = exc.name().equals("<init>") ? null
+						: findMethod(calamus, supers, officialOwner, exc.name(), officialDesc, new HashSet<>());
+				intermediary = new String[] {calamusClass.getDstName(calamusId), method == null ? exc.name() : method.getDstName(calamusId),
+						calamus.mapDesc(officialDesc, calamusId)};
+			}
+
+			boolean visited = false;
+
+			for (String param : exc.params()) {
+				Matcher matcher = EXC_PARAM.matcher(param);
+				// p_<method id>_<lv index>_ were named above, along with the overrides of their method
+				if (PARAM.matcher(param).matches() || !matcher.matches()) continue;
+
+				if (!visited) {
+					out.visitClass(intermediary[0]);
+					out.visitMethod(intermediary[1], intermediary[2]);
+
+					if (unlisted) {
+						out.visitDstName(MappedElementKind.METHOD, OFFICIAL_ID, exc.name());
+						out.visitDstName(MappedElementKind.METHOD, NAMED_ID, exc.name());
+					}
+
+					visited = true;
+				}
+
+				out.visitMethodArg(-1, Integer.parseInt(matcher.group(1)), null);
+				out.visitDstName(MappedElementKind.METHOD_ARG, NAMED_ID, mcpNames ? params.name(param) : param);
 			}
 		}
 
@@ -267,27 +318,6 @@ public record ForgeMcpMappingsLayer(Supplier<MemoryMappingTree> intermediaryTree
 	private static String[] splitMember(String member) {
 		int separator = member.lastIndexOf('/');
 		return new String[] {member.substring(0, separator), member.substring(separator + 1)};
-	}
-
-	private static String read(ZipFile zip, String name) throws IOException {
-		// Forge's source zip holds them under forge/fml/conf, MCP's under conf
-		ZipEntry found = null;
-
-		for (Enumeration<? extends ZipEntry> entries = zip.entries(); entries.hasMoreElements(); ) {
-			ZipEntry entry = entries.nextElement();
-
-			if (entry.getName().endsWith("conf/" + name) && (found == null || entry.getName().length() < found.getName().length())) {
-				found = entry;
-			}
-		}
-
-		if (found == null) {
-			throw new IOException("No conf/" + name + " in " + zip.getName());
-		}
-
-		try (InputStream in = zip.getInputStream(found)) {
-			return new String(in.readAllBytes(), StandardCharsets.UTF_8);
-		}
 	}
 
 	/**
