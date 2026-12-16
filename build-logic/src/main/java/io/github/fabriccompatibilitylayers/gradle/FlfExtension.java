@@ -6,6 +6,7 @@ import java.util.List;
 import javax.inject.Inject;
 
 import org.gradle.api.Project;
+import org.gradle.api.artifacts.Configuration;
 import org.gradle.api.artifacts.Dependency;
 import org.gradle.api.provider.Provider;
 
@@ -14,6 +15,7 @@ import net.fabricmc.loom.api.mappings.layered.spec.FileSpec;
 import net.ornithemc.ploceus.api.PloceusGradleExtensionApi;
 
 import io.github.fabriccompatibilitylayers.gradle.mappings.ForgeMcpMappingsSpec;
+import io.github.fabriccompatibilitylayers.gradle.mappings.McpExceptionsProcessor;
 
 public abstract class FlfExtension {
 	private final Project project;
@@ -25,6 +27,7 @@ public abstract class FlfExtension {
 
 	/**
 	 * Mappings from the MCP data bundled with the given Forge version, see {@link ForgeMcpMappingsSpec}.
+	 * Also adds the exceptions MCP lists to the Minecraft jar, see {@link McpExceptionsProcessor}.
 	 *
 	 * @param names {@code mcp} for MCP names (falling back to SRG names for members MCP did not name),
 	 *              {@code searge} for the raw SRG names
@@ -40,7 +43,12 @@ public abstract class FlfExtension {
 		default -> throw new IllegalArgumentException("Unknown mapping names " + names + ", expected mcp or searge");
 		};
 		String minecraftVersion = project.getConfigurations().getByName("minecraft").getDependencies().iterator().next().getVersion();
-		FileSpec forgeSrc = FileSpec.create("net.minecraftforge:forge:" + minecraftVersion + "-" + forgeVersion + ":src@zip");
+		String forgeSrcNotation = "net.minecraftforge:forge:" + minecraftVersion + "-" + forgeVersion + ":src@zip";
+		FileSpec forgeSrc = FileSpec.create(forgeSrcNotation);
+
+		// The exceptions MCP lists for the methods of the Minecraft jar, see McpExceptionsProcessor
+		Configuration forgeSrcFiles = project.getConfigurations().detachedConfiguration(project.getDependencies().create(forgeSrcNotation));
+		LoomGradleExtension.get(project).addMinecraftJarProcessor(McpExceptionsProcessor.class, forgeSrcFiles, forgeSrcNotation);
 
 		return ploceus().layeredMappings(builder -> builder.addLayer(new ForgeMcpMappingsSpec(forgeSrc, FileSpec.create(stubs), mcpNames)));
 	}

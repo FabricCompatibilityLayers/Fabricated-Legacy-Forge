@@ -343,14 +343,10 @@ public class ForgeChunkManager
             {
                 forcedChunkData = CompressedStreamTools.read(chunkLoaderData);
             }
-            catch (Exception e)
+            catch (IOException e)
             {
-                if (e instanceof IOException) {
-                    FMLLog.log(Level.WARNING, e, "Unable to read forced chunk data at %s - it will be ignored", chunkLoaderData.getAbsolutePath());
-                    return;
-                } else {
-                    throw e;
-                }
+                FMLLog.log(Level.WARNING, e, "Unable to read forced chunk data at %s - it will be ignored", chunkLoaderData.getAbsolutePath());
+                return;
             }
             NBTTagList ticketList = forcedChunkData.getTagList("TicketList");
             for (int i = 0; i < ticketList.tagCount(); i++)
@@ -746,14 +742,10 @@ public class ForgeChunkManager
         {
             CompressedStreamTools.write(forcedChunkData, chunkLoaderData);
         }
-        catch (Exception e)
+        catch (IOException e)
         {
-            if (e instanceof IOException) {
-                FMLLog.log(Level.WARNING, e, "Unable to write forced chunk data to %s - chunkloading won't work", chunkLoaderData.getAbsolutePath());
-                return;
-            } else {
-                throw e;
-            }
+            FMLLog.log(Level.WARNING, e, "Unable to write forced chunk data to %s - chunkloading won't work", chunkLoaderData.getAbsolutePath());
+            return;
         }
     }
 
