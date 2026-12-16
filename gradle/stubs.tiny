@@ -1,0 +1,9 @@
+tiny	2	0	official	intermediary	named
+c	BaseMod	net/minecraft/unmapped/BaseMod	net/minecraft/src/BaseMod
+c	EntityRendererProxy	net/minecraft/unmapped/EntityRendererProxy	net/minecraft/src/EntityRendererProxy
+c	FMLRenderAccessLibrary	net/minecraft/unmapped/FMLRenderAccessLibrary	net/minecraft/src/FMLRenderAccessLibrary
+c	MLProp	net/minecraft/unmapped/MLProp	net/minecraft/src/MLProp
+c	ModLoader	net/minecraft/unmapped/ModLoader	net/minecraft/src/ModLoader
+c	ModTextureAnimation	net/minecraft/unmapped/ModTextureAnimation	net/minecraft/src/ModTextureAnimation
+c	ModTextureStatic	net/minecraft/unmapped/ModTextureStatic	net/minecraft/src/ModTextureStatic
+c	TradeEntry	net/minecraft/unmapped/TradeEntry	net/minecraft/src/TradeEntry
