@@ -150,7 +150,7 @@ public class ModLoaderHelper
     {
         ModLoaderGuiHelper helper = guiHelpers.get(id);
         helper.injectContainer(container);
-        ((FMLEntityPlayerExtension) player).openGui(helper.getMod(), id, player.field_70170_p, x, y, z);
+        player.openGui(helper.getMod(), id, player.field_70170_p, x, y, z);
     }
 
     public static Object getClientSideGui(BaseModProxy mod, EntityPlayer player, int ID, int x, int y, int z)
