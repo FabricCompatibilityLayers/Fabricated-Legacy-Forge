@@ -231,12 +231,12 @@ public class GameRegistry
 
     public static void addBiome(BiomeGenBase biome)
     {
-        ((FMLWorldTypeExtension) WorldType.field_77137_b).addNewBiome(biome);
+        WorldType.field_77137_b.addNewBiome(biome);
     }
 
     public static void removeBiome(BiomeGenBase biome)
     {
-        ((FMLWorldTypeExtension) WorldType.field_77137_b).removeBiome(biome);
+        WorldType.field_77137_b.removeBiome(biome);
     }
 
     public static void registerFuelHandler(IFuelHandler handler)

@@ -212,7 +212,7 @@ public class NetworkRegistry
 
     void clientLoggedIn(NetHandler clientHandler, INetworkManager manager, Packet1Login login)
     {
-        generateChannelRegistration(((NetHandlerExtension) clientHandler).getPlayer(), clientHandler, manager);
+        generateChannelRegistration(clientHandler.getPlayer(), clientHandler, manager);
         for (IConnectionHandler handler : connectionHandlers)
         {
             handler.clientLoggedIn(clientHandler, manager, login);
@@ -241,15 +241,15 @@ public class NetworkRegistry
     {
         if ("REGISTER".equals(packet.field_73630_a))
         {
-            handleRegistrationPacket(packet, (Player)((NetHandlerExtension) handler).getPlayer());
+            handleRegistrationPacket(packet, (Player) handler.getPlayer());
         }
         else if ("UNREGISTER".equals(packet.field_73630_a))
         {
-            handleUnregistrationPacket(packet, (Player)((NetHandlerExtension) handler).getPlayer());
+            handleUnregistrationPacket(packet, (Player) handler.getPlayer());
         }
         else
         {
-            handlePacket(packet, network, (Player)((NetHandlerExtension) handler).getPlayer());
+            handlePacket(packet, network, (Player) handler.getPlayer());
         }
     }
 

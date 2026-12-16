@@ -10,7 +10,11 @@ import net.minecraft.src.NBTBase;
 import java.util.Map;
 
 public interface WorldInfoExtension {
-    void setAdditionalProperties(Map<String, NBTBase> additionalProperties);
+    default void setAdditionalProperties(Map<String, NBTBase> additionalProperties) {
+        throw new UnsupportedOperationException("This method is not implemented.");
+    }
 
-    NBTBase getAdditionalProperty(String additionalProperty);
+    default NBTBase getAdditionalProperty(String additionalProperty) {
+        throw new UnsupportedOperationException("This method is not implemented.");
+    }
 }
