@@ -14,3 +14,47 @@ accessible field net/minecraft/src/World spawnHostileMobs Z
 accessible field net/minecraft/src/World spawnPeacefulMobs Z
 accessible field net/minecraft/src/AnvilChunkLoader chunkSaveLocation Ljava/io/File;
 extendable	method	net/minecraft/src/Item	getIconIndex	(Lnet/minecraft/src/ItemStack;)I
+
+transitive-inject-interface net/minecraft/src/BlockMushroom net/minecraftforge/common/IPlantable
+transitive-inject-interface net/minecraft/src/BlockNetherStalk net/minecraftforge/common/IPlantable
+transitive-inject-interface net/minecraft/src/BlockReed net/minecraftforge/common/IPlantable
+transitive-inject-interface net/minecraft/src/BlockStem net/minecraftforge/common/IPlantable
+transitive-inject-interface net/minecraft/src/BlockTallGrass net/minecraftforge/common/IPlantable
+transitive-inject-interface net/minecraft/src/BlockCactus net/minecraftforge/common/IPlantable
+transitive-inject-interface net/minecraft/src/BlockCrops net/minecraftforge/common/IPlantable
+transitive-inject-interface net/minecraft/src/BlockFlower net/minecraftforge/common/IPlantable
+transitive-inject-interface net/minecraft/src/ItemSeeds net/minecraftforge/common/IPlantable
+transitive-inject-interface net/minecraft/src/BlockLeaves net/minecraftforge/common/IShearable
+transitive-inject-interface net/minecraft/src/BlockTallGrass net/minecraftforge/common/IShearable
+transitive-inject-interface net/minecraft/src/BlockVine net/minecraftforge/common/IShearable
+transitive-inject-interface net/minecraft/src/EntityMooshroom net/minecraftforge/common/IShearable
+transitive-inject-interface net/minecraft/src/EntitySheep net/minecraftforge/common/IShearable
+transitive-inject-interface net/minecraft/src/TileEntityBrewingStand net/minecraftforge/common/ISidedInventory
+transitive-inject-interface net/minecraft/src/TileEntityFurnace net/minecraftforge/common/ISidedInventory
+
+transitive-inject-interface net/minecraft/src/BlockContainer io/github/fabriccompatibilitylayers/fabricatedforge/extension/common/BlockContainerExtension
+transitive-inject-interface net/minecraft/src/Block io/github/fabriccompatibilitylayers/fabricatedforge/extension/common/BlockExtension
+transitive-inject-interface net/minecraft/src/BlockFire io/github/fabriccompatibilitylayers/fabricatedforge/extension/common/BlockFireExtension
+transitive-inject-interface net/minecraft/src/BlockRail io/github/fabriccompatibilitylayers/fabricatedforge/extension/common/BlockRailExtension
+transitive-inject-interface net/minecraft/src/CreativeTabs io/github/fabriccompatibilitylayers/fabricatedforge/extension/common/CreativeTabsExtension
+transitive-inject-interface net/minecraft/src/Enchantment io/github/fabriccompatibilitylayers/fabricatedforge/extension/common/EnchantmentExtension
+transitive-inject-interface net/minecraft/src/Entity io/github/fabriccompatibilitylayers/fabricatedforge/extension/common/EntityExtension
+transitive-inject-interface net/minecraft/src/EntityLiving io/github/fabriccompatibilitylayers/fabricatedforge/extension/common/EntityLivingExtension
+transitive-inject-interface net/minecraft/src/EntityMinecart io/github/fabriccompatibilitylayers/fabricatedforge/extension/common/EntityMinecartExtension
+transitive-inject-interface net/minecraft/src/EntityPlayer io/github/fabriccompatibilitylayers/fabricatedforge/extension/common/EntityPlayerExtension
+transitive-inject-interface net/minecraft/src/FurnaceRecipes io/github/fabriccompatibilitylayers/fabricatedforge/extension/common/FurnaceRecipesExtension
+transitive-inject-interface net/minecraft/src/ItemBlock io/github/fabriccompatibilitylayers/fabricatedforge/extension/common/ItemBlockExtension
+transitive-inject-interface net/minecraft/src/Item io/github/fabriccompatibilitylayers/fabricatedforge/extension/common/ItemExtension
+transitive-inject-interface net/minecraft/src/ItemInWorldManager io/github/fabriccompatibilitylayers/fabricatedforge/extension/common/ItemInWorldManagerExtension
+transitive-inject-interface net/minecraft/server/MinecraftServer io/github/fabriccompatibilitylayers/fabricatedforge/extension/common/MinecraftServerExtension
+transitive-inject-interface net/minecraft/src/PotionEffect io/github/fabriccompatibilitylayers/fabricatedforge/extension/common/PotionEffectExtension
+transitive-inject-interface net/minecraft/src/TileEntity io/github/fabriccompatibilitylayers/fabricatedforge/extension/common/TileEntityExtension
+transitive-inject-interface net/minecraft/src/World io/github/fabriccompatibilitylayers/fabricatedforge/extension/common/WorldExtension
+transitive-inject-interface net/minecraft/src/WorldProvider io/github/fabriccompatibilitylayers/fabricatedforge/extension/common/WorldProviderExtension
+transitive-inject-interface net/minecraft/src/WorldServer io/github/fabriccompatibilitylayers/fabricatedforge/extension/common/WorldServerExtension
+transitive-inject-interface net/minecraft/src/WorldType io/github/fabriccompatibilitylayers/fabricatedforge/extension/common/WorldTypeExtension
+
+transitive-inject-interface net/minecraft/src/EffectRenderer io/github/fabriccompatibilitylayers/fabricatedforge/extension/client/EffectRendererExtension
+transitive-inject-interface net/minecraft/src/GuiSlot io/github/fabriccompatibilitylayers/fabricatedforge/extension/client/GuiSlotExtension
+transitive-inject-interface net/minecraft/src/RenderGlobal io/github/fabriccompatibilitylayers/fabricatedforge/extension/client/RenderGlobalExtension
+transitive-inject-interface net/minecraft/src/SoundPool io/github/fabriccompatibilitylayers/fabricatedforge/extension/client/SoundPoolExtension

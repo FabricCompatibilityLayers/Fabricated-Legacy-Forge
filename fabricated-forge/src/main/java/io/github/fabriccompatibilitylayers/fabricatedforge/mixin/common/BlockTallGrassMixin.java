@@ -5,9 +5,9 @@
  */
 package io.github.fabriccompatibilitylayers.fabricatedforge.mixin.common;
 
-import io.github.fabriccompatibilitylayers.fabricatedforge.extension.common.IPlantableBlockExtension;
 import net.minecraft.src.*;
 import net.minecraftforge.common.ForgeHooks;
+import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.common.IShearable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import java.util.Random;
 
 @Mixin(BlockTallGrass.class)
-public abstract class BlockTallGrassMixin extends BlockFlower implements IShearable, IPlantableBlockExtension {
+public abstract class BlockTallGrassMixin extends BlockFlower implements IShearable, IPlantable {
     protected BlockTallGrassMixin(int par1, int par2, Material par3Material) {
         super(par1, par2, par3Material);
     }

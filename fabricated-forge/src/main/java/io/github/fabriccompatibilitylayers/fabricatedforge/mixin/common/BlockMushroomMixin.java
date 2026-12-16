@@ -7,15 +7,15 @@ package io.github.fabriccompatibilitylayers.fabricatedforge.mixin.common;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import io.github.fabriccompatibilitylayers.fabricatedforge.extension.common.BlockExtension;
-import io.github.fabriccompatibilitylayers.fabricatedforge.extension.common.IPlantableBlockExtension;
 import net.minecraft.src.*;
 import net.minecraftforge.common.ForgeDirection;
+import net.minecraftforge.common.IPlantable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(BlockMushroom.class)
-public abstract class BlockMushroomMixin extends BlockFlower implements IPlantableBlockExtension {
+public abstract class BlockMushroomMixin extends BlockFlower implements IPlantable {
     protected BlockMushroomMixin(int par1, int par2, Material par3Material) {
         super(par1, par2, par3Material);
     }
