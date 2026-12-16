@@ -15,6 +15,9 @@ dependencies {
     implementation "net.fabricmc:mapping-io:${mapping_io_version}"
     implementation "net.fabricmc:tiny-remapper:${tiny_remapper_version}"
     implementation "com.google.code.gson:gson:${gson_version}"
+    implementation "net.fabricmc:class-tweaker:${class_tweaker_version}"
+    implementation "org.ow2.asm:asm:${asm_version}"
+    implementation "org.ow2.asm:asm-commons:${asm_version}"
     // Runtime dependency of Ploceus, used to add the MCP exceptions to the Minecraft jar
     implementation "net.ornithemc:exceptor:${exceptor_version}"
 }

@@ -97,7 +97,12 @@ allprojects {
 
     loom {
         if (project.hasProperty("access_widener") && !project.access_widener.isEmpty()) {
-            accessWidenerPath = project.file(project.access_widener)
+            if (project.hasProperty("access_transformer") && !project.access_transformer.isEmpty()) {
+                // Generated from the access transformer (through converted_at.accesswidener) and fabric-specific.classtweaker
+                accessWidenerPath = flf.accessWidenerFromAt(project.access_transformer, project.access_widener)
+            } else {
+                accessWidenerPath = project.file(project.access_widener)
+            }
         }
 
         runs {

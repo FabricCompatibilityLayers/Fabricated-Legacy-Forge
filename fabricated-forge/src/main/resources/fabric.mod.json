@@ -32,7 +32,7 @@
   "mixins": [
     "fabricated-forge.mixins.json"
   ],
-  "accessWidener": "fabricated-forge.accesswidener",
+  "accessWidener": "fabricated-forge.classtweaker",
   "custom": {
     "flf:dummy1": "${flf_mappings}"
   }
