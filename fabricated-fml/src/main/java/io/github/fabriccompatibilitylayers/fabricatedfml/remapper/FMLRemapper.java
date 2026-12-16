@@ -5,8 +5,6 @@
  */
 package io.github.fabriccompatibilitylayers.fabricatedfml.remapper;
 
-import fr.catcore.wfvaio.FabricVariants;
-import fr.catcore.wfvaio.WhichFabricVariantAmIOn;
 import io.github.fabriccompatibilitylayers.fabricatedfml.remapper.discoverer.CoremodsDiscoverer;
 import io.github.fabriccompatibilitylayers.fabricatedfml.remapper.discoverer.ForgeModsDiscoverer;
 import io.github.fabriccompatibilitylayers.fabricatedfml.utils.PortingHelper;
@@ -20,7 +18,6 @@ import java.util.List;
 
 public class FMLRemapper implements ModRemapper {
     private static final String FORGE_URL = "https://maven.minecraftforge.net/net/minecraftforge/forge/1.4.1-6.0.0.329/forge-1.4.1-6.0.0.329-universal.zip";
-    private static final boolean runningLegacyFabric = WhichFabricVariantAmIOn.getVariant() == FabricVariants.LEGACY_FABRIC_V1;
 
     @Override
     public String getContextId() {
@@ -101,20 +98,18 @@ public class FMLRemapper implements ModRemapper {
         mappingBuilder.addMapping("TradeEntry", config.getDefaultPackage() + "TradeEntry");
 
         // Guava backward compatibility
-        if (!runningLegacyFabric) {
-            // Moved in Guava 14.0
-            mappingBuilder.addMapping("com/google/common/collect/AbstractLinkedIterator", "com/google/common/collect/AbstractSequentialIterator");
+        // Moved in Guava 14.0
+        mappingBuilder.addMapping("com/google/common/collect/AbstractLinkedIterator", "com/google/common/collect/AbstractSequentialIterator");
 
-            // Moved in Guava 16.0
-            mappingBuilder.addMapping("com/google/common/hash/HashFunction")
-                    .method("hashString", "hashUnencodedChars", "(Ljava/lang/CharSequence;)Lcom/google/common/hash/HashCode;");
-            mappingBuilder.addMapping("com/google/common/hash/Hasher")
-                    .method("putString", "putUnencodedChars", "(Ljava/lang/CharSequence;)Lcom/google/common/hash/Hasher;");
-            mappingBuilder.addMapping("com/google/common/hash/PrimitiveSink")
-                    .method("putString", "putUnencodedChars", "(Ljava/lang/CharSequence;)Lcom/google/common/hash/PrimitiveSink;");
-            mappingBuilder.addMapping("com/google/common/hash/Funnels")
-                    .method("stringFunnel", "unencodedCharsFunnel", "()Lcom/google/common/hash/Funnel;");
-        }
+        // Moved in Guava 16.0
+        mappingBuilder.addMapping("com/google/common/hash/HashFunction")
+                .method("hashString", "hashUnencodedChars", "(Ljava/lang/CharSequence;)Lcom/google/common/hash/HashCode;");
+        mappingBuilder.addMapping("com/google/common/hash/Hasher")
+                .method("putString", "putUnencodedChars", "(Ljava/lang/CharSequence;)Lcom/google/common/hash/Hasher;");
+        mappingBuilder.addMapping("com/google/common/hash/PrimitiveSink")
+                .method("putString", "putUnencodedChars", "(Ljava/lang/CharSequence;)Lcom/google/common/hash/PrimitiveSink;");
+        mappingBuilder.addMapping("com/google/common/hash/Funnels")
+                .method("stringFunnel", "unencodedCharsFunnel", "()Lcom/google/common/hash/Funnel;");
     }
 
     @Override
@@ -235,89 +230,87 @@ public class FMLRemapper implements ModRemapper {
                 )
         );
 
-        if (!runningLegacyFabric) {
-            // Removed in Guava 13.0
-            visitorInfos.registerMethodInvocation(
-                    "com/google/common/io/Files",
-                    "getDigest",
-                    "(Ljava/io/File;Ljava/security/MessageDigest;)[B",
-                    VisitorInfos.classMember(
-                            "io/github/fabriccompatibilitylayers/fabricatedfml/compat/guava/g13/GuavaStubs",
-                            "io_Files_getDigest",
-                            "(Ljava/io/File;Ljava/security/MessageDigest;)[B",
-                            true
-                    )
-            );
-            visitorInfos.registerMethodInvocation(
-                    "com/google/common/io/ByteStreams",
-                    "getDigest",
-                    "(Lcom/google/common/io/InputSupplier;Ljava/security/MessageDigest;)[B",
-                    VisitorInfos.classMember(
-                            "io/github/fabriccompatibilitylayers/fabricatedfml/compat/guava/g13/GuavaStubs",
-                            "io_ByteStreams_getDigest",
-                            "(Lcom/google/common/io/InputSupplier;Ljava/security/MessageDigest;)[B",
-                            true
-                    )
-            );
+        // Removed in Guava 13.0
+        visitorInfos.registerMethodInvocation(
+                "com/google/common/io/Files",
+                "getDigest",
+                "(Ljava/io/File;Ljava/security/MessageDigest;)[B",
+                VisitorInfos.classMember(
+                        "io/github/fabriccompatibilitylayers/fabricatedfml/compat/guava/g13/GuavaStubs",
+                        "io_Files_getDigest",
+                        "(Ljava/io/File;Ljava/security/MessageDigest;)[B",
+                        true
+                )
+        );
+        visitorInfos.registerMethodInvocation(
+                "com/google/common/io/ByteStreams",
+                "getDigest",
+                "(Lcom/google/common/io/InputSupplier;Ljava/security/MessageDigest;)[B",
+                VisitorInfos.classMember(
+                        "io/github/fabriccompatibilitylayers/fabricatedfml/compat/guava/g13/GuavaStubs",
+                        "io_ByteStreams_getDigest",
+                        "(Lcom/google/common/io/InputSupplier;Ljava/security/MessageDigest;)[B",
+                        true
+                )
+        );
 
-            // Moved in Guava 14.0
-            visitorInfos.registerMethodInvocation(
-                    "com/google/common/base/Equivalences",
-                    "equals",
-                    "()Lcom/google/common/base/Equivalence;",
-                    VisitorInfos.classMember(
-                            "com/google/common/base/Equivalence",
-                            "equals",
-                            "()Lcom/google/common/base/Equivalence;",
-                            true
-                    )
-            );
-            visitorInfos.registerMethodInvocation(
-                    "com/google/common/base/Equivalences",
-                    "identity",
-                    "()Lcom/google/common/base/Equivalence;",
-                    VisitorInfos.classMember(
-                            "com/google/common/base/Equivalence",
-                            "identity",
-                            "()Lcom/google/common/base/Equivalence;",
-                            true
-                    )
-            );
+        // Moved in Guava 14.0
+        visitorInfos.registerMethodInvocation(
+                "com/google/common/base/Equivalences",
+                "equals",
+                "()Lcom/google/common/base/Equivalence;",
+                VisitorInfos.classMember(
+                        "com/google/common/base/Equivalence",
+                        "equals",
+                        "()Lcom/google/common/base/Equivalence;",
+                        true
+                )
+        );
+        visitorInfos.registerMethodInvocation(
+                "com/google/common/base/Equivalences",
+                "identity",
+                "()Lcom/google/common/base/Equivalence;",
+                VisitorInfos.classMember(
+                        "com/google/common/base/Equivalence",
+                        "identity",
+                        "()Lcom/google/common/base/Equivalence;",
+                        true
+                )
+        );
 
-            // Moved in Guava 16.0
-            visitorInfos.registerMethodInvocation(
-                    "com/google/common/hash/HashCodes",
-                    "fromBytes",
-                    "([B)Lcom/google/common/hash/HashCode;",
-                    VisitorInfos.classMember(
-                            "com/google/common/hash/HashCode",
-                            "fromBytes",
-                            "([B)Lcom/google/common/hash/HashCode;",
-                            true
-                    )
-            );
-            visitorInfos.registerMethodInvocation(
-                    "com/google/common/hash/HashCodes",
-                    "fromInt",
-                    "(I)Lcom/google/common/hash/HashCode;",
-                    VisitorInfos.classMember(
-                            "com/google/common/hash/HashCode",
-                            "fromInt",
-                            "(I)Lcom/google/common/hash/HashCode;",
-                            true
-                    )
-            );
-            visitorInfos.registerMethodInvocation(
-                    "com/google/common/hash/HashCodes",
-                    "fromLong",
-                    "(J)Lcom/google/common/hash/HashCode;",
-                    VisitorInfos.classMember(
-                            "com/google/common/hash/HashCode",
-                            "fromLong",
-                            "(J)Lcom/google/common/hash/HashCode;",
-                            true
-                    )
-            );
-        }
+        // Moved in Guava 16.0
+        visitorInfos.registerMethodInvocation(
+                "com/google/common/hash/HashCodes",
+                "fromBytes",
+                "([B)Lcom/google/common/hash/HashCode;",
+                VisitorInfos.classMember(
+                        "com/google/common/hash/HashCode",
+                        "fromBytes",
+                        "([B)Lcom/google/common/hash/HashCode;",
+                        true
+                )
+        );
+        visitorInfos.registerMethodInvocation(
+                "com/google/common/hash/HashCodes",
+                "fromInt",
+                "(I)Lcom/google/common/hash/HashCode;",
+                VisitorInfos.classMember(
+                        "com/google/common/hash/HashCode",
+                        "fromInt",
+                        "(I)Lcom/google/common/hash/HashCode;",
+                        true
+                )
+        );
+        visitorInfos.registerMethodInvocation(
+                "com/google/common/hash/HashCodes",
+                "fromLong",
+                "(J)Lcom/google/common/hash/HashCode;",
+                VisitorInfos.classMember(
+                        "com/google/common/hash/HashCode",
+                        "fromLong",
+                        "(J)Lcom/google/common/hash/HashCode;",
+                        true
+                )
+        );
     }
 }

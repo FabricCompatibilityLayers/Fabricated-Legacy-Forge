@@ -5,8 +5,6 @@
  */
 package io.github.fabriccompatibilitylayers.fabricatedfml.remapper;
 
-import fr.catcore.wfvaio.FabricVariants;
-import fr.catcore.wfvaio.WhichFabricVariantAmIOn;
 import io.github.fabriccompatibilitylayers.modremappingapi.api.v2.MappingsConfig;
 import net.fabricmc.loader.api.FabricLoader;
 import org.jetbrains.annotations.Nullable;
@@ -33,11 +31,7 @@ public class FMLMappingsConfig implements MappingsConfig {
 
     @Override
     public @Nullable String getDefaultPackage() {
-        String defaultPackage = "net/minecraft/";
-
-        if (WhichFabricVariantAmIOn.getVariant() == FabricVariants.ORNITHE_V1 || WhichFabricVariantAmIOn.getVariant() == FabricVariants.ORNITHE_V2) {
-            defaultPackage += "unmapped/";
-        }
+        String defaultPackage = "net/minecraft/unmapped/";
 
         if (FabricLoader.getInstance().isDevelopmentEnvironment()) {
             defaultPackage += "src/";
