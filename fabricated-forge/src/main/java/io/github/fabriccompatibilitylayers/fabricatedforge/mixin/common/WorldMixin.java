@@ -152,6 +152,10 @@ public abstract class WorldMixin implements WorldExtension {
     private Vec3Pool field_82741_K;
     @Shadow
     public MapStorage mapStorage;
+    @Mutable
+    @Shadow
+    @Final
+    private Calendar field_83016_L;
     @Public
     private static double MAX_ENTITY_RADIUS = 2.0D;
 
@@ -211,6 +215,7 @@ public abstract class WorldMixin implements WorldExtension {
         worldAccesses = new ArrayList();
         villageSiegeObj = new VillageSiege((World)(Object)this);
         field_82741_K = new Vec3Pool(300, 2000);
+        field_83016_L = Calendar.getInstance();
         collidingBoundingBoxes = new ArrayList();
         spawnHostileMobs = true;
         spawnPeacefulMobs = true;
@@ -232,9 +237,6 @@ public abstract class WorldMixin implements WorldExtension {
     @Environment(EnvType.CLIENT)
     @Override
     public void finishSetup() {
-        provider.registerWorld((World)(Object)this);
-
-        this.mapStorage = new MapStorage(saveHandler);
         VillageCollection var6 = (VillageCollection)this.mapStorage.loadData(VillageCollection.class, "villages");
         if (var6 == null)
         {

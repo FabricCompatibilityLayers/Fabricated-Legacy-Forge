@@ -26,7 +26,6 @@ import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.common.ISpecialArmor;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.ForgeEventFactory;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.*;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
@@ -184,16 +183,17 @@ public abstract class EntityPlayerMixin extends EntityLiving implements ICommand
         return ForgeEventFactory.doPlayerHarvestCheck((EntityPlayer) (Object) this, par1Block, original);
     }
 
-    @Inject(method = "damageEntity", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "damageEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/src/DamageSource;isUnblockable()Z"), cancellable = true)
     private void forge$postLivingHurtEvent(DamageSource par1DamageSource, int par2, CallbackInfo ci,
                                            @Local(argsOnly = true) LocalIntRef par2Ref) {
-        LivingHurtEvent event = new LivingHurtEvent(this, par1DamageSource, par2);
-        if (MinecraftForge.EVENT_BUS.post(event) || event.ammount == 0)
+        par2 = ForgeHooks.onLivingHurt(this, par1DamageSource, par2);
+
+        if (par2 <= 0)
         {
             ci.cancel();
-            return;
+        } else {
+            par2Ref.set(par2);
         }
-        par2Ref.set(event.ammount);
     }
 
     @Redirect(method = "damageEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/src/EntityPlayer;applyArmorCalculations(Lnet/minecraft/src/DamageSource;I)I"))

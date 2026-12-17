@@ -75,7 +75,7 @@ public abstract class EntityLivingMixin extends Entity implements EntityLivingEx
         }
     }
 
-    @Inject(method = "damageEntity", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "damageEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/src/EntityLiving;applyArmorCalculations(Lnet/minecraft/src/DamageSource;I)I"), cancellable = true)
     private void forge$onLivingHurt(DamageSource par1DamageSource, int par2, CallbackInfo ci, @Local(argsOnly = true) LocalIntRef par2Ref) {
         par2 = ForgeHooks.onLivingHurt((EntityLiving) (Object) this, par1DamageSource, par2);
         if (par2 <= 0)
