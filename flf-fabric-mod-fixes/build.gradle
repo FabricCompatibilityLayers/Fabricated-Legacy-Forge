@@ -10,13 +10,13 @@ dependencies {
     implementation(project(path: ":fabricated-fml", configuration: "namedElements"))
     implementation(project(path: ":fabricated-forge", configuration: "namedElements"))
 
-    modImplementation("net.legacyfabric.ornithed.legacy-fabric-api:legacy-fabric-api:${project.legacyfabric_version}+${project.minecraft_version}") {
+    modImplementation("net.legacyfabric.ornithed.legacy-fabric-api:legacy-fabric-api:${project.legacyfabric_version}+${project.lf_minecraft_version}") {
         exclude(module: 'fabric-loader')
     }
 
-    flf.dependOsl(project.osl_version, ["networking"])
+    ploceus.dependOsl(project.osl_version)
 
-    modImplementation("com.terraformersmc:modmenu:${project.modmenu_version}+mc${project.minecraft_version}") {
-        exclude(group: 'net.ornithemc')
+    modImplementation("com.terraformersmc:modmenu:${project.modmenu_version}+mc${project.modmenu_minecraft_version}") {
+        exclude(group: 'net.ornithemc.osl-gen2')
     }
 }

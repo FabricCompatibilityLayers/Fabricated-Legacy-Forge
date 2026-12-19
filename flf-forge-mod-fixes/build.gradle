@@ -11,12 +11,11 @@ dependencies {
     implementation(project(path: ":fabricated-forge", configuration: "namedElements"))
     implementation(project(path: ":flf-fabric-mod-fixes", configuration: "namedElements"))
 
-    flf.dependOsl(project.osl_version, ["networking"])
+    ploceus.dependOsl(project.osl_version)
 
     // Forge mods, remapped from official to named by build-logic
-    mcpImplementation("maven.modrinth:codechicken-core:0.6.5")
-    mcpAtImplementation("maven.modrinth:nei:1.4.0.5")
-
-    mcpImplementation("maven.modrinth:buildcraft:3.2.0pre7")
+    if (!project.ccc_version.isEmpty()) mcpImplementation("maven.modrinth:codechicken-core:${project.ccc_version}")
+    if (!project.nei_version.isEmpty()) mcpAtImplementation("maven.modrinth:nei:${project.nei_version}")
+    if (!project.buildcraft_version.isEmpty()) mcpImplementation("maven.modrinth:buildcraft:${project.buildcraft_version}")
     mcpImplementation("mods:portalgun:1.3.2v2@zip")
 }
