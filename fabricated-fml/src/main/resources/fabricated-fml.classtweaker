@@ -1,4 +1,4 @@
-classTweaker	v2	named
+classTweaker	v1	named
 accessible	method	net/minecraft/src/TileEntity	func_70306_a	(Ljava/lang/Class;Ljava/lang/String;)V
 accessible	method	net/minecraft/src/EntityList	func_75618_a	(Ljava/lang/Class;Ljava/lang/String;I)V
 accessible	method	net/minecraft/src/EntityList	func_75614_a	(Ljava/lang/Class;Ljava/lang/String;III)V
