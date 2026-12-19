@@ -14,9 +14,9 @@ dependencies {
         exclude(module: 'fabric-loader')
     }
 
-    flf.dependOsl(project.osl_version, ["networking"])
+    ploceus.dependOsl(project.osl_version)
 
     modImplementation("com.terraformersmc:modmenu:${project.modmenu_version}+mc${project.modmenu_minecraft_version}") {
-        exclude(group: 'net.ornithemc')
+        exclude(group: 'net.ornithemc.osl-gen2')
     }
 }

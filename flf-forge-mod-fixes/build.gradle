@@ -11,7 +11,7 @@ dependencies {
     implementation(project(path: ":fabricated-forge", configuration: "namedElements"))
     implementation(project(path: ":flf-fabric-mod-fixes", configuration: "namedElements"))
 
-    flf.dependOsl(project.osl_version, ["networking"])
+    ploceus.dependOsl(project.osl_version)
 
     // Forge mods, remapped from official to named by build-logic
     if (!project.ccc_version.isEmpty()) mcpImplementation("maven.modrinth:codechicken-core:${project.ccc_version}")
