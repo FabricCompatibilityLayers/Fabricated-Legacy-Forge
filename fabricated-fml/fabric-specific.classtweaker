@@ -1,4 +1,4 @@
-classTweaker	v2	named
+classTweaker	v1	named
 
 accessible class net/minecraft/src/ConsoleLogFormatter
 accessible	method	net/minecraft/src/ConsoleLogFormatter	<init>	()V

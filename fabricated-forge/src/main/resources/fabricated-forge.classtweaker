@@ -1,4 +1,4 @@
-classTweaker	v2	named
+classTweaker	v1	named
 accessible	field	net/minecraft/src/Tessellator	drawMode	I
 accessible	field	net/minecraft/src/Tessellator	xOffset	D
 accessible	field	net/minecraft/src/Tessellator	yOffset	D
