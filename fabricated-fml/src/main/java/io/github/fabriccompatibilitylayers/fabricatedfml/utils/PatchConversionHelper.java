@@ -112,7 +112,7 @@ public class PatchConversionHelper {
                     }
                 }
 
-                String originalTarget = PortingHelper.getMapping(modId, targetReference);
+                String originalTarget = PortingHelper.getMapping(modId, targetReference).split("\\(")[0];
 
                 method.name = MappingsHelper.mapMethodFromRemappedClass(name, originalTarget, MappingsHelper.unmapClass(method.desc)).getName();
             }
@@ -226,21 +226,22 @@ public class PatchConversionHelper {
             AnnotationNode ann = Annotations.getVisible(method, WidenedOverload.class);
             if (ann == null) continue;
 
-            String narrowName = null;
-            String narrowDesc = null;
+            String targetReference = null;
+            String modId = null;
 
             if (ann.values != null) {
                 for (int i = 0; i + 1 < ann.values.size(); i += 2) {
                     String key = (String) ann.values.get(i);
 
-                    if ("name".equals(key)) narrowName = (String) ann.values.get(i + 1);
-                    else if ("desc".equals(key)) narrowDesc = (String) ann.values.get(i + 1);
+                    if ("value".equals(key)) targetReference = (String) ann.values.get(i + 1);
+                    else if ("modid".equals(key)) modId = (String) ann.values.get(i + 1);
                 }
             }
 
-            if (narrowName == null || narrowDesc == null) continue;
+            if (targetReference == null || modId == null) continue;
+            String[] target = PortingHelper.getMapping(modId, targetReference).split("\\(");
 
-            MappingUtils.ClassMember mapped = MappingsHelper.mapMethodFromRemappedClass(targetClass.name, narrowName, narrowDesc);
+            MappingUtils.ClassMember mapped = MappingsHelper.mapMethodFromRemappedClass(targetClass.name, target[0], "(" + target[1]);
 
             MethodNode narrowMethod = null;
 
