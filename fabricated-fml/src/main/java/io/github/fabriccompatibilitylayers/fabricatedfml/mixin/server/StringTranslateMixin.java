@@ -18,7 +18,7 @@ public class StringTranslateMixin {
     @Shadow public String field_74813_d;
 
     // Readd this client-only method to the server
-    @ServerImplementation("c")
+    @ServerImplementation(value = "net/minecraft/src/StringTranslate.func_74811_c()Ljava/lang/String;", modid = "fabricated-fml")
     public String func_74811_c() {
         return this.field_74813_d;
     }

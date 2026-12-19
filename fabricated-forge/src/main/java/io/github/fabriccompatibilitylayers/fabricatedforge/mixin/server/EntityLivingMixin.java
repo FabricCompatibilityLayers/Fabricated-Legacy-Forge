@@ -20,7 +20,7 @@ public class EntityLivingMixin {
     @Shadow protected HashMap activePotionsMap;
 
     // Readd this client-only method to the server
-    @ServerImplementation("n")
+    @ServerImplementation(value = "net/minecraft/src/EntityLiving.removePotionEffect(I)V", modid = "fabricated-forge")
     public void removePotionEffect(int par1) {
         this.activePotionsMap.remove(par1);
     }

@@ -21,16 +21,17 @@ import java.nio.file.Files;
 @Mixin(CompressedStreamTools.class)
 public abstract class CompressedStreamToolsMixin {
     @Shadow
-    public static void write(NBTTagCompound par0NBTTagCompound, DataOutput par1DataOutput) {
+    public static void write(NBTTagCompound par0NBTTagCompound, DataOutput par1DataOutput) throws IOException {
+        throw new UnsupportedOperationException("Implemented via mixin");
     }
 
     @Shadow
-    public static NBTTagCompound read(DataInput par0DataInput) {
-        return null;
+    public static NBTTagCompound read(DataInput par0DataInput) throws IOException {
+        throw new UnsupportedOperationException("Implemented via mixin");
     }
 
     // Readd this client-only method to the server
-    @ServerImplementation("b")
+    @ServerImplementation(value = "net/minecraft/src/CompressedStreamTools.write(Lnet/minecraft/src/NBTTagCompound;Ljava/io/File;)V", modid = "fabricated-forge")
     @Public
     private static void write(NBTTagCompound par0NBTTagCompound, File par1File) throws IOException {
         DataOutputStream var2 = new DataOutputStream(Files.newOutputStream(par1File.toPath()));
@@ -43,7 +44,7 @@ public abstract class CompressedStreamToolsMixin {
     }
 
     // Readd this client-only method to the server
-    @ServerImplementation("a")
+    @ServerImplementation(value = "net/minecraft/src/CompressedStreamTools.read(Ljava/io/File;)Lnet/minecraft/src/NBTTagCompound;", modid = "fabricated-forge")
     @Public
     private static NBTTagCompound read(File par0File) throws IOException {
         if (!par0File.exists()) {

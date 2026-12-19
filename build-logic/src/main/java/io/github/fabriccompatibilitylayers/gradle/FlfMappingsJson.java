@@ -39,24 +39,43 @@ final class FlfMappingsJson {
 		for (String entry : entries.split(",")) {
 			entry = entry.trim();
 			int dot = entry.indexOf('.');
+			int parenthesis = entry.indexOf('(');
 			String className = dot > 0 ? entry.substring(0, dot) : entry;
 			MappingTree.ClassMapping mappedClass = tree.getClass(className, named);
 			String officialClass = mappedClass != null ? mappedClass.getName(official) : className;
 
 			if (dot > 0) {
-				String fieldName = entry.substring(dot + 1);
-				String officialField = fieldName;
+				if (parenthesis > 0) {
+					String methodName = entry.substring(dot + 1, parenthesis);
+					String methodDesc = entry.substring(parenthesis);
 
-				if (mappedClass != null) {
-					for (MappingTree.FieldMapping field : mappedClass.getFields()) {
-						if (fieldName.equals(field.getName(named))) {
-							officialField = field.getName(official);
-							break;
+					String officialMethod = methodName;
+
+					if (mappedClass != null) {
+						for (MappingTree.MethodMapping method : mappedClass.getMethods()) {
+							if (methodName.equals(method.getName(named)) && methodDesc.equals(method.getDesc(named))) {
+								officialMethod = method.getName(official);
+								break;
+							}
 						}
 					}
-				}
 
-				result.put(entry, officialClass + "." + officialField);
+					result.put(entry, officialMethod);
+				} else {
+					String fieldName = entry.substring(dot + 1);
+					String officialField = fieldName;
+
+					if (mappedClass != null) {
+						for (MappingTree.FieldMapping field : mappedClass.getFields()) {
+							if (fieldName.equals(field.getName(named))) {
+								officialField = field.getName(official);
+								break;
+							}
+						}
+					}
+
+					result.put(entry, officialClass + "." + officialField);
+				}
 			} else {
 				result.put(entry, officialClass);
 			}
