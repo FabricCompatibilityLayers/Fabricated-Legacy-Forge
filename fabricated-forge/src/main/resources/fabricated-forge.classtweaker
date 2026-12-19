@@ -1,4 +1,4 @@
-classTweaker	v2	named
+classTweaker	v1	named
 accessible	method	net/minecraft/src/RailLogic	getAdjacentTracks	(Lnet/minecraft/src/RailLogic;)I
 accessible	field	net/minecraft/src/Tessellator	instance	Lnet/minecraft/src/Tessellator;
 mutable	field	net/minecraft/src/Tessellator	instance	Lnet/minecraft/src/Tessellator;
