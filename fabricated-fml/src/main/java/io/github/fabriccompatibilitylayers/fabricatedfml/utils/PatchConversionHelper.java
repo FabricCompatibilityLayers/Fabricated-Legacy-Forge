@@ -97,11 +97,24 @@ public class PatchConversionHelper {
         String name = targetClass.name;
 
         for (MethodNode method : targetClass.methods) {
-            AnnotationNode node = Annotations.getVisible(method, ServerImplementation.class);
+            AnnotationNode ann = Annotations.getVisible(method, ServerImplementation.class);
 
-            if (node != null) {
-                String originalName = Annotations.getValue(node);
-                method.name = MappingsHelper.mapMethodFromRemappedClass(name, originalName, MappingsHelper.mapDescriptor(method.desc)).getName();
+            if (ann != null) {
+                String targetReference = null;
+                String modId = null;
+
+                if (ann.values != null) {
+                    for (int i = 0; i + 1 < ann.values.size(); i += 2) {
+                        String key = (String) ann.values.get(i);
+
+                        if ("value".equals(key)) targetReference = (String) ann.values.get(i + 1);
+                        else if ("modid".equals(key)) modId = (String) ann.values.get(i + 1);
+                    }
+                }
+
+                String originalTarget = PortingHelper.getMapping(modId, targetReference);
+
+                method.name = MappingsHelper.mapMethodFromRemappedClass(name, originalTarget, MappingsHelper.unmapClass(method.desc)).getName();
             }
         }
 
