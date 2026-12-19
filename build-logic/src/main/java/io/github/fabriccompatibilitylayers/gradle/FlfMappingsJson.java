@@ -50,17 +50,19 @@ final class FlfMappingsJson {
 					String methodDesc = entry.substring(parenthesis);
 
 					String officialMethod = methodName;
+					String officialDesc = methodDesc;
 
 					if (mappedClass != null) {
 						for (MappingTree.MethodMapping method : mappedClass.getMethods()) {
 							if (methodName.equals(method.getName(named)) && methodDesc.equals(method.getDesc(named))) {
 								officialMethod = method.getName(official);
+								officialDesc = method.getDesc(official);
 								break;
 							}
 						}
 					}
 
-					result.put(entry, officialMethod);
+					result.put(entry, officialMethod + officialDesc);
 				} else {
 					String fieldName = entry.substring(dot + 1);
 					String officialField = fieldName;

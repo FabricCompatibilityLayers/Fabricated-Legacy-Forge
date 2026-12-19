@@ -54,9 +54,7 @@ import java.lang.annotation.Target;
 @Retention(RetentionPolicy.RUNTIME)
 public @interface WidenedOverload {
     /** Obfuscated name of the original narrow-argument method. */
-    String name();
+    String value();
 
-    /** ASM descriptor of the original narrow-argument method in Obfuscated namespace.
-     *  Example: {@code "(La;)V"} */
-    String desc();
+    String modid();
 }
