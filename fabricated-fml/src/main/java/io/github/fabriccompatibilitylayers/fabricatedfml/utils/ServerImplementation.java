@@ -14,4 +14,6 @@ import java.lang.annotation.Target;
 @Retention(RetentionPolicy.RUNTIME)
 public @interface ServerImplementation {
     String value() default "";
+
+    String modid();
 }

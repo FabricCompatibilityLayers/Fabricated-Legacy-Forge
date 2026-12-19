@@ -14,10 +14,10 @@ import org.spongepowered.asm.mixin.Mixin;
 @Environment(EnvType.SERVER)
 @Mixin(IBossDisplayData.class)
 public interface IBossDisplayDataMixin {
-    @ServerImplementation("aS")
+    @ServerImplementation(value = "net/minecraft/src/IBossDisplayData.func_70667_aM()I", modid = "fabricated-fml")
     int getMaxHealth();
-    @ServerImplementation("b")
+    @ServerImplementation(value = "net/minecraft/src/IBossDisplayData.func_70968_i()I", modid = "fabricated-fml")
     int getDragonHealth();
-    @ServerImplementation("an")
+    @ServerImplementation(value = "net/minecraft/src/IBossDisplayData.func_70023_ak()Ljava/lang/String;", modid = "fabricated-fml")
     String getEntityName();
 }
